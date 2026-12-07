@@ -1,0 +1,1005 @@
+{
+  "fetchedAt": "2026-11-13T17:01:11.569Z",
+  "source": "Wichita GIS CREHUD_Prod",
+  "features": [
+    {
+      "type": "city",
+      "attributes": {
+        "OBJECTID": 1,
+        "Control": "",
+        "Address": "2305 E 13th",
+        "NotesPublic": "Approximate 17,950 square-foot site. Zoning and platting required.",
+        "Acreage": 0,
+        "Legal": null,
+        "Landuse": "None",
+        "YrBuilt": null,
+        "SquareFootage": 0,
+        "Zoning": "GC",
+        "RedevArea": "YES",
+        "OpportunityZone": "NO",
+        "ZipCode": "67214"
+      },
+      "geometry": {
+        "x": -97.3090599999719,
+        "y": 37.707959999806505
+      },
+      "zipSource": "Wichita ZIP-code boundary layer"
+    },
+    {
+      "type": "city",
+      "attributes": {
+        "OBJECTID": 2,
+        "Control": "00140957",
+        "Address": "3532 E 13th",
+        "NotesPublic": "Approximate 12,700 square-foot available. A boundary survey is required.",
+        "Acreage": 0,
+        "Legal": "W 95 FT LOTS 179-181-183-185-187- 189 WELLESLEY AVE. REPLAT OF PT OF FAIRMOUNT ADD.",
+        "Landuse": "Residential highest and best use",
+        "YrBuilt": null,
+        "SquareFootage": 0,
+        "Zoning": "TF-3",
+        "RedevArea": "YES",
+        "OpportunityZone": "YES",
+        "ZipCode": "67208"
+      },
+      "geometry": {
+        "x": -97.2944699995157,
+        "y": 37.70860000020449
+      },
+      "zipSource": "Wichita ZIP-code boundary layer"
+    },
+    {
+      "type": "city",
+      "attributes": {
+        "OBJECTID": 3,
+        "Control": "00108095",
+        "Address": "1700 Block S Greenway",
+        "NotesPublic": "Site to be combined with other Greenway parcels with 12,940 SQ total.  Zoning and boundary will be required.",
+        "Acreage": 0,
+        "Legal": "N 175 FT RES G & RES G W OF LOTS 217 TO 225 EXC E 50 FT OF S 110 FT EUREKA OR ROCK ISLAND ADD. EXEMPT",
+        "Landuse": "Institutional highest and best use",
+        "YrBuilt": null,
+        "SquareFootage": 0,
+        "Zoning": "UNZONED",
+        "RedevArea": "YES",
+        "OpportunityZone": "YES",
+        "ZipCode": "67213"
+      },
+      "geometry": {
+        "x": -97.34638999970556,
+        "y": 37.661289999980504
+      },
+      "zipSource": "Wichita ZIP-code boundary layer"
+    },
+    {
+      "type": "city",
+      "attributes": {
+        "OBJECTID": 4,
+        "Control": "00108079",
+        "Address": "1701 Block S Greenway",
+        "NotesPublic": "Site to be combined with other Greenway parcels with 12,940 SQ total.  Zoning and boundary will be required.",
+        "Acreage": 0,
+        "Legal": "RES G ADJ LOTS 213-215 ON W EXCHANGE PLACE EUREKA OR ROCK ISLAND ADD.",
+        "Landuse": "Institutional highest and best use",
+        "YrBuilt": null,
+        "SquareFootage": 0,
+        "Zoning": "UNZONED",
+        "RedevArea": "YES",
+        "OpportunityZone": "YES",
+        "ZipCode": "67213"
+      },
+      "geometry": {
+        "x": -97.34639000016352,
+        "y": 37.66112000038395
+      },
+      "zipSource": "Wichita ZIP-code boundary layer"
+    },
+    {
+      "type": "city",
+      "attributes": {
+        "OBJECTID": 5,
+        "Control": "00108088",
+        "Address": "1702 Block S Greenway",
+        "NotesPublic": "Site to be combined with other Greenway parcels with 12,940 SQ total.  Zoning and boundary will be required.",
+        "Acreage": 0,
+        "Legal": "RES B EXC E 190 FT EUREKA OR ROCK ISLAND ADD. EXEMPT",
+        "Landuse": "Institutional highest and best use",
+        "YrBuilt": null,
+        "SquareFootage": 0,
+        "Zoning": "UNZONED",
+        "RedevArea": "YES",
+        "OpportunityZone": "YES",
+        "ZipCode": "67213"
+      },
+      "geometry": {
+        "x": -97.3467300001345,
+        "y": 37.66064999965767
+      },
+      "zipSource": "Wichita ZIP-code boundary layer"
+    },
+    {
+      "type": "city",
+      "attributes": {
+        "OBJECTID": 6,
+        "Control": "00505750",
+        "Address": "W 21st St at 135th",
+        "NotesPublic": "Approximately 28,500 sq ft available.  Site zoned LC.  A boundary survey is required. The parking lot and access roads would remain with the City.",
+        "Acreage": 0,
+        "Legal": "LOT 1 BLOCK 1 NW MAIN PUMP STATION ADD. EXEMPT # 2000-8519-TX",
+        "Landuse": "Fire and rescue",
+        "YrBuilt": null,
+        "SquareFootage": 0,
+        "Zoning": "LC",
+        "RedevArea": "NO",
+        "OpportunityZone": "NO",
+        "ZipCode": "67235"
+      },
+      "geometry": {
+        "x": -97.4983399999636,
+        "y": 37.721670000121826
+      },
+      "zipSource": "Wichita ZIP-code boundary layer"
+    },
+    {
+      "type": "city",
+      "attributes": {
+        "OBJECTID": 7,
+        "Control": "30030972",
+        "Address": "W 21st St at 135th",
+        "NotesPublic": "UNDER CONTRACT - Approximate 30,400 square-foot available.  A boundary survey is required.",
+        "Acreage": 0,
+        "Legal": "S 90 FT RESERVE A NW MAIN PUMP STATION ADD EXEMPT # 2000-8519-TX",
+        "Landuse": "Commercial highest and best use",
+        "YrBuilt": null,
+        "SquareFootage": 0,
+        "Zoning": "LC",
+        "RedevArea": "NO",
+        "OpportunityZone": "NO",
+        "ZipCode": "67235"
+      },
+      "geometry": {
+        "x": -97.49761999998546,
+        "y": 37.72149999974948
+      },
+      "zipSource": "Wichita ZIP-code boundary layer"
+    },
+    {
+      "type": "city",
+      "attributes": {
+        "OBJECTID": 8,
+        "Control": "",
+        "Address": "1161 S Lilac",
+        "NotesPublic": "A boundary survey is required.",
+        "Acreage": 0,
+        "Legal": null,
+        "Landuse": "None",
+        "YrBuilt": null,
+        "SquareFootage": 0,
+        "Zoning": "UNZONED",
+        "RedevArea": "YES",
+        "OpportunityZone": "NO",
+        "ZipCode": "67211"
+      },
+      "geometry": {
+        "x": -97.31646417039569,
+        "y": 37.672117538648955
+      },
+      "zipSource": "Wichita ZIP-code boundary layer"
+    },
+    {
+      "type": "city",
+      "attributes": {
+        "OBJECTID": 9,
+        "Control": "00140642",
+        "Address": "3501 E 13th",
+        "NotesPublic": "Approximate 4,900 square-foot available. A boundary survey is required.",
+        "Acreage": 0,
+        "Legal": "LOTS 38-40 VASSAR AVE. FAIRMOUNT PLACE ADD.",
+        "Landuse": "Residential highest and best use",
+        "YrBuilt": null,
+        "SquareFootage": 0,
+        "Zoning": "B",
+        "RedevArea": "YES",
+        "OpportunityZone": "YES",
+        "ZipCode": "67208"
+      },
+      "geometry": {
+        "x": -97.29505999980762,
+        "y": 37.70812999983618
+      },
+      "zipSource": "Wichita ZIP-code boundary layer"
+    },
+    {
+      "type": "city",
+      "attributes": {
+        "OBJECTID": 10,
+        "Control": "00160283",
+        "Address": "1358 N Crestway",
+        "NotesPublic": "Approximate 5,500 square-foot available. A boundary survey is required.",
+        "Acreage": 0,
+        "Legal": "N 7 1/2 FT LOT 46-ALL LOTS 47-48 BLOCK 4 COUNTRY CLUB HEIGHTS ADD.",
+        "Landuse": "Residential highest and best use",
+        "YrBuilt": null,
+        "SquareFootage": 0,
+        "Zoning": "TF-3",
+        "RedevArea": "NO",
+        "OpportunityZone": "NO",
+        "ZipCode": "67208"
+      },
+      "geometry": {
+        "x": -97.28495000023707,
+        "y": 37.708169999825785
+      },
+      "zipSource": "Wichita ZIP-code boundary layer"
+    },
+    {
+      "type": "city",
+      "attributes": {
+        "OBJECTID": 11,
+        "Control": "00160262",
+        "Address": "1357 N Terrace",
+        "NotesPublic": "Approximate 5,500 square-foot available. A boundary survey is required.",
+        "Acreage": 0,
+        "Legal": "LOTS 1-2-3 EXC S 15 FT LOT 3 BLOCK 4 COUNTRY CLUB HEIGHTS ADD.",
+        "Landuse": "Residential highest and best use",
+        "YrBuilt": null,
+        "SquareFootage": 0,
+        "Zoning": "TF-3",
+        "RedevArea": "NO",
+        "OpportunityZone": "NO",
+        "ZipCode": "67208"
+      },
+      "geometry": {
+        "x": -97.28442999956123,
+        "y": 37.70817000035834
+      },
+      "zipSource": "Wichita ZIP-code boundary layer"
+    },
+    {
+      "type": "city",
+      "attributes": {
+        "OBJECTID": 12,
+        "Control": "00160261",
+        "Address": "1358 N Terrace",
+        "NotesPublic": "Approximate 5,500 square-foot available. A boundary survey is required.",
+        "Acreage": 0,
+        "Legal": "LOTS 47-48 BLOCK 3 COUNTRY CLUB HEIGHTS ADD.",
+        "Landuse": "Residential highest and best use",
+        "YrBuilt": null,
+        "SquareFootage": 0,
+        "Zoning": "TF-3",
+        "RedevArea": "NO",
+        "OpportunityZone": "NO",
+        "ZipCode": "67208"
+      },
+      "geometry": {
+        "x": -97.28382000039933,
+        "y": 37.70817999987129
+      },
+      "zipSource": "Wichita ZIP-code boundary layer"
+    },
+    {
+      "type": "city",
+      "attributes": {
+        "OBJECTID": 13,
+        "Control": "",
+        "Address": "1359 N Pershing",
+        "NotesPublic": null,
+        "Acreage": 0,
+        "Legal": null,
+        "Landuse": "None",
+        "YrBuilt": null,
+        "SquareFootage": 0,
+        "Zoning": "UNZONED",
+        "RedevArea": "NO",
+        "OpportunityZone": "NO",
+        "ZipCode": "67208"
+      },
+      "geometry": {
+        "x": -97.28317999991712,
+        "y": 37.70818999961098
+      },
+      "zipSource": "Wichita ZIP-code boundary layer"
+    },
+    {
+      "type": "city",
+      "attributes": {
+        "OBJECTID": 14,
+        "Control": "",
+        "Address": "1142 S Hydraulic",
+        "NotesPublic": null,
+        "Acreage": 0,
+        "Legal": null,
+        "Landuse": "None",
+        "YrBuilt": null,
+        "SquareFootage": 0,
+        "Zoning": "UNZONED",
+        "RedevArea": "YES",
+        "OpportunityZone": "NO",
+        "ZipCode": "67211"
+      },
+      "geometry": {
+        "x": -97.31688026276876,
+        "y": 37.672037261821195
+      },
+      "zipSource": "Wichita ZIP-code boundary layer"
+    },
+    {
+      "type": "city",
+      "attributes": {
+        "OBJECTID": 15,
+        "Control": "",
+        "Address": "1211 S Minneapolis",
+        "NotesPublic": null,
+        "Acreage": 0,
+        "Legal": null,
+        "Landuse": "None",
+        "YrBuilt": null,
+        "SquareFootage": 0,
+        "Zoning": "UNZONED",
+        "RedevArea": "YES",
+        "OpportunityZone": "YES",
+        "ZipCode": "67211"
+      },
+      "geometry": {
+        "x": -97.31511798521014,
+        "y": 37.671309991327696
+      },
+      "zipSource": "Wichita ZIP-code boundary layer"
+    },
+    {
+      "type": "city",
+      "attributes": {
+        "OBJECTID": 16,
+        "Control": "",
+        "Address": "2145 N Minneapolis",
+        "NotesPublic": "Approximate 10,400 square-foot available. A boundary survey is required.",
+        "Acreage": 0,
+        "Legal": null,
+        "Landuse": "None",
+        "YrBuilt": null,
+        "SquareFootage": 0,
+        "Zoning": "UNZONED",
+        "RedevArea": "YES",
+        "OpportunityZone": "NO",
+        "ZipCode": "67219"
+      },
+      "geometry": {
+        "x": -97.3153400003988,
+        "y": 37.72232000027301
+      },
+      "zipSource": "Wichita ZIP-code boundary layer"
+    },
+    {
+      "type": "city",
+      "attributes": {
+        "OBJECTID": 17,
+        "Control": "",
+        "Address": "2224 E Aloma",
+        "NotesPublic": "Approximate 3,000 square-foot available. A boundary survey is required.",
+        "Acreage": 0,
+        "Legal": null,
+        "Landuse": "None",
+        "YrBuilt": null,
+        "SquareFootage": 0,
+        "Zoning": "UNZONED",
+        "RedevArea": "YES",
+        "OpportunityZone": "YES",
+        "ZipCode": "67211"
+      },
+      "geometry": {
+        "x": -97.3107000002316,
+        "y": 37.66517999966709
+      },
+      "zipSource": "Wichita ZIP-code boundary layer"
+    },
+    {
+      "type": "city",
+      "attributes": {
+        "OBJECTID": 18,
+        "Control": "",
+        "Address": "SE corner Ash & Menlo",
+        "NotesPublic": "Approximate 5,800 square-foot available. A boundary survey is required.",
+        "Acreage": 0,
+        "Legal": null,
+        "Landuse": "None",
+        "YrBuilt": null,
+        "SquareFootage": 0,
+        "Zoning": "UNZONED",
+        "RedevArea": "YES",
+        "OpportunityZone": "YES",
+        "ZipCode": "67211"
+      },
+      "geometry": {
+        "x": -97.31103000035294,
+        "y": 37.665550000059326
+      },
+      "zipSource": "Wichita ZIP-code boundary layer"
+    },
+    {
+      "type": "city",
+      "attributes": {
+        "OBJECTID": 19,
+        "Control": "",
+        "Address": "1610 S Madison",
+        "NotesPublic": null,
+        "Acreage": 0,
+        "Legal": null,
+        "Landuse": "None",
+        "YrBuilt": null,
+        "SquareFootage": 0,
+        "Zoning": "UNZONED",
+        "RedevArea": "YES",
+        "OpportunityZone": "YES",
+        "ZipCode": "67211"
+      },
+      "geometry": {
+        "x": -97.31015999990976,
+        "y": 37.6639599998691
+      },
+      "zipSource": "Wichita ZIP-code boundary layer"
+    },
+    {
+      "type": "city",
+      "attributes": {
+        "OBJECTID": 20,
+        "Control": "00162762",
+        "Address": "1701 E Millair",
+        "NotesPublic": "Approximate 5,470 square-foot available. A boundary survey is required.",
+        "Acreage": 0,
+        "Legal": "LOT 6 COWAN'S REPLAT",
+        "Landuse": "Transportation / utility highest and best use",
+        "YrBuilt": null,
+        "SquareFootage": 0,
+        "Zoning": "UNZONED",
+        "RedevArea": "YES",
+        "OpportunityZone": "NO",
+        "ZipCode": "67219"
+      },
+      "geometry": {
+        "x": -97.31708999962872,
+        "y": 37.72374000014874
+      },
+      "zipSource": "Wichita ZIP-code boundary layer"
+    },
+    {
+      "type": "city",
+      "attributes": {
+        "OBJECTID": 21,
+        "Control": "00157517",
+        "Address": "2300 Block E 9th",
+        "NotesPublic": "Approximate 21,600 square-foot available.",
+        "Acreage": 0,
+        "Legal": "E 34 FT W 100 FT E 200 FT RES A BLOCK 1 PARKMORE ADD. EXEMPT",
+        "Landuse": "Commercial highest and best use",
+        "YrBuilt": null,
+        "SquareFootage": 0,
+        "Zoning": "LC",
+        "RedevArea": "YES",
+        "OpportunityZone": "YES",
+        "ZipCode": "67214"
+      },
+      "geometry": {
+        "x": -97.30872000006734,
+        "y": 37.70061999995835
+      },
+      "zipSource": "Wichita ZIP-code boundary layer"
+    },
+    {
+      "type": "city",
+      "attributes": {
+        "OBJECTID": 22,
+        "Control": "00114953",
+        "Address": "2625 W 36th",
+        "NotesPublic": "Approximate 15,000-16,000 SF available.  Zoned SF-5.  Property acquired as highway right-of-way and City's sale would be by way of quitclaim.  KDOT approval required, and a boundary survey is need.",
+        "Acreage": 0,
+        "Legal": "LOT 1 BLOCK A MERIDIAN GARDENS 2ND. ADD.",
+        "Landuse": "Transportation / utility highest and best use",
+        "YrBuilt": null,
+        "SquareFootage": 0,
+        "Zoning": "SF-5",
+        "RedevArea": "NO",
+        "OpportunityZone": "NO",
+        "ZipCode": "67204"
+      },
+      "geometry": {
+        "x": -97.37373000038853,
+        "y": 37.750250000099065
+      },
+      "zipSource": "Wichita ZIP-code boundary layer"
+    },
+    {
+      "type": "city",
+      "attributes": {
+        "OBJECTID": 23,
+        "Control": "00160050",
+        "Address": "3911 E Lincoln",
+        "NotesPublic": "Approximately 25,260 square feet",
+        "Acreage": 0,
+        "Legal": "BEG 160 FT E NW COR SE1/4 E 150 FT S 40 FT W 25 FT S 203.13 FT W 125 FT N TO BEG (BEING PT OF VAC DUFFS SUB OF DUFFS SUB LOT 4) SEC 26-27-1E EXEMPT 612-1",
+        "Landuse": "Commercial highest and best use",
+        "YrBuilt": null,
+        "SquareFootage": 0,
+        "Zoning": "B",
+        "RedevArea": "YES",
+        "OpportunityZone": "YES",
+        "ZipCode": "67218"
+      },
+      "geometry": {
+        "x": -97.28891999963467,
+        "y": 37.671589999804716
+      },
+      "zipSource": "Wichita ZIP-code boundary layer"
+    },
+    {
+      "type": "city",
+      "attributes": {
+        "OBJECTID": 24,
+        "Control": "00133349",
+        "Address": "4700 Block S Washington",
+        "NotesPublic": "Approximate 34,400 square-foot available when all three lots are combined.",
+        "Acreage": 0,
+        "Legal": "LOT 2 WASHINGTON SQUARE ADDITION EXEMPT# 1468-79-TG",
+        "Landuse": "Institutional highest and best use",
+        "YrBuilt": null,
+        "SquareFootage": 0,
+        "Zoning": "SF-5",
+        "RedevArea": "NO",
+        "OpportunityZone": "NO",
+        "ZipCode": "67216"
+      },
+      "geometry": {
+        "x": -97.32538999972635,
+        "y": 37.60952999998571
+      },
+      "zipSource": "Wichita ZIP-code boundary layer"
+    },
+    {
+      "type": "city",
+      "attributes": {
+        "OBJECTID": 25,
+        "Control": "00103666",
+        "Address": "802 N Perry",
+        "NotesPublic": "3,440 square-foot lot.",
+        "Acreage": 0,
+        "Legal": "LOT 2 PERRY AVE. RIVERSIDE ADD. EXEMPT 609-1",
+        "Landuse": "Institutional highest and best use",
+        "YrBuilt": null,
+        "SquareFootage": 0,
+        "Zoning": "TF-3",
+        "RedevArea": "NO",
+        "OpportunityZone": "NO",
+        "ZipCode": "67203"
+      },
+      "geometry": {
+        "x": -97.36144885605894,
+        "y": 37.6977233715449
+      },
+      "zipSource": "Wichita ZIP-code boundary layer"
+    },
+    {
+      "type": "city",
+      "attributes": {
+        "OBJECTID": 26,
+        "Control": "30017991",
+        "Address": "433 S Greenwich",
+        "NotesPublic": "2.23 acres of land for remnant tracts 355-453 South Greenwich",
+        "Acreage": 0,
+        "Legal": "TH PT LOT 1 BEG SW COR LOT 2 BLOCK A PREMIER ADD TH E 134.62 FT SWLY 61.66 FT W 130.61 FT S 22.5 FT W 70.93 FT TO BEG OF CUR SWLY ALG CUR 43.27 FT N 77.07 FT E 108.69 FT N 32.95 FT TO BEG \r\nBLOCK A \r\nPALACE EAST ADDITION",
+        "Landuse": "Transportation / utility highest and best use",
+        "YrBuilt": null,
+        "SquareFootage": 0,
+        "Zoning": "LC",
+        "RedevArea": "NO",
+        "OpportunityZone": "NO",
+        "ZipCode": "67207"
+      },
+      "geometry": {
+        "x": -97.20854481698663,
+        "y": 37.6808587825395
+      },
+      "zipSource": "Wichita ZIP-code boundary layer"
+    },
+    {
+      "type": "city",
+      "attributes": {
+        "OBJECTID": 27,
+        "Control": "30022659",
+        "Address": "10851 East Kellogg",
+        "NotesPublic": "Billboard site only, 5,218 sf",
+        "Acreage": 0,
+        "Legal": "COMM S LI US HWY 54 181.40 FT W E LI W 1/2 NE 1/4 NE 1/4 TH S 200 FT TO DEFLECTION COR LOT 1 ROWLEY ADD TH W 150 FT TO SOUTHMOST NW COR LOT 1 ROWLEY ADD TH W 19.05 FT TO POB TH W 130.95 FT M/L TO DEFLECTION COR LOT 1 BLOCK 1 HOLSTED ADD TH N 74.56 FT TH E 130.95 FT S 74.56 FT TO BEG SEC 28-27-2E",
+        "Landuse": "Commercial highest and best use",
+        "YrBuilt": null,
+        "SquareFootage": 0,
+        "Zoning": "GC",
+        "RedevArea": "NO",
+        "OpportunityZone": "NO",
+        "ZipCode": "67207"
+      },
+      "geometry": {
+        "x": -97.21171990164214,
+        "y": 37.6785439189269
+      },
+      "zipSource": "Wichita ZIP-code boundary layer"
+    },
+    {
+      "type": "city",
+      "attributes": {
+        "OBJECTID": 28,
+        "Control": "00129395",
+        "Address": "SWC Pawnee and Mead",
+        "NotesPublic": "Zoned TF-3, Two Family.  The site is about 34,543 SF with all four parcels combined (Tax Control 00129394, 00129395, 00129396, 00129397)",
+        "Acreage": 0,
+        "Legal": "S 75 FT LOT 0 BLOCK 3 PURCELL'S 3RD. ADD.",
+        "Landuse": "Residential highest and best use",
+        "YrBuilt": null,
+        "SquareFootage": 0,
+        "Zoning": "TF-3",
+        "RedevArea": "NO",
+        "OpportunityZone": "NO",
+        "ZipCode": "67216"
+      },
+      "geometry": {
+        "x": -97.32914701294028,
+        "y": 37.6486281614314
+      },
+      "zipSource": "Wichita ZIP-code boundary layer"
+    },
+    {
+      "type": "city",
+      "attributes": {
+        "OBJECTID": 29,
+        "Control": "00125432",
+        "Address": "NWC Kinkaid and Mead",
+        "NotesPublic": "The 26,511 SF site is zoned LI, Limited Industrial.  (Tax Controls 00125432 and 00125433)",
+        "Acreage": 0,
+        "Legal": "LOTS 25-26-27-28-29 HERRING'S SUB.",
+        "Landuse": "Industrial highest and best use",
+        "YrBuilt": null,
+        "SquareFootage": 0,
+        "Zoning": "LI",
+        "RedevArea": "NO",
+        "OpportunityZone": "NO",
+        "ZipCode": "67211"
+      },
+      "geometry": {
+        "x": -97.32929185228429,
+        "y": 37.653775824100876
+      },
+      "zipSource": "Wichita ZIP-code boundary layer"
+    },
+    {
+      "type": "city",
+      "attributes": {
+        "OBJECTID": 30,
+        "Control": "00129393",
+        "Address": "2402 S Mead",
+        "NotesPublic": "Zoned TF-3, Two Family.  The site is about 16,471 SF with the two parcels combined (Tax Control 00129393 and 00129337)",
+        "Acreage": 0,
+        "Legal": "LOT 56 BLOCK 2 PURCELL'S 3RD. ADD.",
+        "Landuse": "Residential highest and best use",
+        "YrBuilt": null,
+        "SquareFootage": 0,
+        "Zoning": "TF-3",
+        "RedevArea": "NO",
+        "OpportunityZone": "NO",
+        "ZipCode": "67216"
+      },
+      "geometry": {
+        "x": -97.328299434189,
+        "y": 37.649613550454625
+      },
+      "zipSource": "Wichita ZIP-code boundary layer"
+    },
+    {
+      "type": "hud",
+      "attributes": {
+        "OBJECTID": 1,
+        "Active": "Yes",
+        "UnitID": 402749,
+        "Control": "00139047",
+        "Address": "1233 N Lorraine Ave",
+        "City": "Wichita",
+        "ZipCode": "67214",
+        "YrBuilt": 1945,
+        "Basement": "Crawl Space",
+        "Stories": 1,
+        "BedRooms": 2,
+        "SquareFeet": 1380,
+        "Acreage": 0.16,
+        "AssessedValue": 31200,
+        "PropListType": "RFP",
+        "NotesPublic": "List Price: $155,000. A fully renovated 1,376 SQFT ranch style house. There are 4 bedrooms, 2 baths.  This property is listed with AT HOME WICHITA.",
+        "Zoning": "TF-3",
+        "RedevArea": "YES",
+        "OpportunityZone": "YES"
+      },
+      "geometry": {
+        "x": -97.30050154306797,
+        "y": 37.70573560050423
+      }
+    },
+    {
+      "type": "hud",
+      "attributes": {
+        "OBJECTID": 2,
+        "Active": "Yes",
+        "UnitID": 404932,
+        "Control": "00224266",
+        "Address": "7028 W Frazier Lane",
+        "City": "Wichita",
+        "ZipCode": "67212",
+        "YrBuilt": 1971,
+        "Basement": "Crawl Space",
+        "Stories": 1,
+        "BedRooms": 7,
+        "SquareFeet": 1859,
+        "Acreage": 0.21,
+        "AssessedValue": 69900,
+        "PropListType": "CountryAcres",
+        "NotesPublic": "UNDER CONTRACT. Listed for $162,000. A 1,831 SF, 5 Bedroom, 2 Bath, Ranch style House. This property is listed with AT HOME WICHITA REAL ESTATE.",
+        "Zoning": "SF-5",
+        "RedevArea": "NO",
+        "OpportunityZone": "NO"
+      },
+      "geometry": {
+        "x": -97.42455617069756,
+        "y": 37.69160952417658
+      }
+    },
+    {
+      "type": "hud",
+      "attributes": {
+        "OBJECTID": 3,
+        "Active": "Yes",
+        "UnitID": 404911,
+        "Control": "00224282",
+        "Address": "7031 W Frazier Lane",
+        "City": "Wichita",
+        "ZipCode": "67212",
+        "YrBuilt": 1971,
+        "Basement": "Crawl Space",
+        "Stories": 1,
+        "BedRooms": 4,
+        "SquareFeet": 1482,
+        "Acreage": 0.19,
+        "AssessedValue": 63200,
+        "PropListType": "CountryAcres",
+        "NotesPublic": "Listed for $160,000. A 1,466 SF, 4 Bedroom, 1.1 Bath, Ranch Style House. This property is listed with AT HOME WICHITA REAL ESTATE.",
+        "Zoning": "SF-5",
+        "RedevArea": "NO",
+        "OpportunityZone": "NO"
+      },
+      "geometry": {
+        "x": -97.42454742003108,
+        "y": 37.69111826016466
+      }
+    },
+    {
+      "type": "hud",
+      "attributes": {
+        "OBJECTID": 4,
+        "Active": "Yes",
+        "UnitID": 404912,
+        "Control": "00224283",
+        "Address": "7037 W Frazier Lane",
+        "City": "Wichita",
+        "ZipCode": "67212",
+        "YrBuilt": 1971,
+        "Basement": "Crawl Space",
+        "Stories": 1,
+        "BedRooms": 4,
+        "SquareFeet": 1482,
+        "Acreage": 0.19,
+        "AssessedValue": 60000,
+        "PropListType": "CountryAcres",
+        "NotesPublic": "Listed for $160,000. A 1,466 SF, 4 Bedroom, 1.1 Bath, Ranch Style House. This property is listed with AT HOME WICHITA REAL ESTATE.",
+        "Zoning": "SF-5",
+        "RedevArea": "NO",
+        "OpportunityZone": "NO"
+      },
+      "geometry": {
+        "x": -97.42479935897612,
+        "y": 37.691087494004286
+      }
+    },
+    {
+      "type": "hud",
+      "attributes": {
+        "OBJECTID": 5,
+        "Active": "Yes",
+        "UnitID": 404956,
+        "Control": "00131834",
+        "Address": "1501 E Berkeley Ave",
+        "City": "Wichita",
+        "ZipCode": "67216",
+        "YrBuilt": 1972,
+        "Basement": "Crawl Space",
+        "Stories": 1,
+        "BedRooms": 6,
+        "SquareFeet": 2020,
+        "Acreage": 0.17,
+        "AssessedValue": 104800,
+        "PropListType": "PHHO",
+        "NotesPublic": "Listed for $136,500. A 1,862 SF, 6 bedroom, 2.0 bath, Ranch style house. This property is listed with AT HOME WICHITA REAL ESTATE.",
+        "Zoning": "MF-29",
+        "RedevArea": "NO",
+        "OpportunityZone": "NO"
+      },
+      "geometry": {
+        "x": -97.31944734916202,
+        "y": 37.63339491081944
+      }
+    },
+    {
+      "type": "hud",
+      "attributes": {
+        "OBJECTID": 6,
+        "Active": "Yes",
+        "UnitID": 404977,
+        "Control": "00131855",
+        "Address": "1521 E Catalina St",
+        "City": "Wichita",
+        "ZipCode": "67216",
+        "YrBuilt": 1972,
+        "Basement": "Crawl Space",
+        "Stories": 1,
+        "BedRooms": 4,
+        "SquareFeet": 1508,
+        "Acreage": 0.17,
+        "AssessedValue": 96500,
+        "PropListType": "PHHO",
+        "NotesPublic": "Listed for $155,000. A 1,508 SF, 4 Bedroom, 1 Bath, Ranch style house. This property is listed with AT HOME WICHITA REAL ESTATE.",
+        "Zoning": "MF-29",
+        "RedevArea": "NO",
+        "OpportunityZone": "NO"
+      },
+      "geometry": {
+        "x": -97.3186840647062,
+        "y": 37.63266541052821
+      }
+    },
+    {
+      "type": "hud",
+      "attributes": {
+        "OBJECTID": 7,
+        "Active": "Yes",
+        "UnitID": 404997,
+        "Control": "00131875",
+        "Address": "1601 E Del Mar St",
+        "City": "Wichita",
+        "ZipCode": "67216",
+        "YrBuilt": 1972,
+        "Basement": "Crawl Space",
+        "Stories": 1,
+        "BedRooms": 4,
+        "SquareFeet": 1425,
+        "Acreage": 0.17,
+        "AssessedValue": 90400,
+        "PropListType": "PHHO",
+        "NotesPublic": "Listed for $159,000. A 1,446 SF, 4 Bedroom, 1 Bath, Ranch style house. This property is listed with AT HOME WICHITA REAL ESTATE.",
+        "Zoning": "MF-29",
+        "RedevArea": "NO",
+        "OpportunityZone": "NO"
+      },
+      "geometry": {
+        "x": -97.31816780997175,
+        "y": 37.63194172536167
+      }
+    },
+    {
+      "type": "hud",
+      "attributes": {
+        "OBJECTID": 8,
+        "Active": "Yes",
+        "UnitID": 404980,
+        "Control": "00131858",
+        "Address": "1607 E Catalina St",
+        "City": "Wichita",
+        "ZipCode": "67216",
+        "YrBuilt": 1972,
+        "Basement": "Crawl Space",
+        "Stories": 1,
+        "BedRooms": 5,
+        "SquareFeet": 1662,
+        "Acreage": 0.17,
+        "AssessedValue": 99600,
+        "PropListType": "PHHO",
+        "NotesPublic": "Listed for $133,000. A 1,522 SF, 4 Bedroom, 1 Bath, Ranch style house. This property is listed with AT HOME WICHITA REAL ESTATE.",
+        "Zoning": "MF-29",
+        "RedevArea": "NO",
+        "OpportunityZone": "NO"
+      },
+      "geometry": {
+        "x": -97.3179199238139,
+        "y": 37.63266565999393
+      }
+    },
+    {
+      "type": "hud",
+      "attributes": {
+        "OBJECTID": 9,
+        "Active": "Yes",
+        "UnitID": 404985,
+        "Control": "00131863",
+        "Address": "1608 E Del Mar St",
+        "City": "Wichita",
+        "ZipCode": "67216",
+        "YrBuilt": 1972,
+        "Basement": "Crawl Space",
+        "Stories": 1,
+        "BedRooms": 4,
+        "SquareFeet": 1508,
+        "Acreage": 0.17,
+        "AssessedValue": 94700,
+        "PropListType": "PHHO",
+        "NotesPublic": "UNDER CONTRACT. Listed for $99,000. A 1,468 SF, 4 bedroom, 1.1 bath, Ranch style house. This property is listed with AT HOME WICHITA REAL ESTATE.",
+        "Zoning": "MF-29",
+        "RedevArea": "NO",
+        "OpportunityZone": "NO"
+      },
+      "geometry": {
+        "x": -97.31791788740126,
+        "y": 37.63238602024883
+      }
+    },
+    {
+      "type": "hud",
+      "attributes": {
+        "OBJECTID": 10,
+        "Active": "Yes",
+        "UnitID": 471164,
+        "Control": "00180371",
+        "Address": "2229 E 53rd St S",
+        "City": "Wichita",
+        "ZipCode": "67216",
+        "YrBuilt": 1958,
+        "Basement": "Crawl Space",
+        "Stories": 1,
+        "BedRooms": 2,
+        "SquareFeet": 864,
+        "Acreage": 0.22,
+        "AssessedValue": 60700,
+        "PropListType": "Sale",
+        "NotesPublic": "UNDER CONTRACT Listed for $81,000. A 885 SF, 2 bedroom, 1.0 bath, Ranch style house. This property is listed with AT HOME WICHITA REAL ESTATE.",
+        "Zoning": "MH",
+        "RedevArea": "NO",
+        "OpportunityZone": "NO"
+      },
+      "geometry": {
+        "x": -97.30863238195653,
+        "y": 37.59712380642123
+      }
+    },
+    {
+      "type": "hud",
+      "attributes": {
+        "OBJECTID": 11,
+        "Active": "Yes",
+        "UnitID": 471184,
+        "Control": "00180351",
+        "Address": "2236 E 53rd St S",
+        "City": "Wichita",
+        "ZipCode": "67216",
+        "YrBuilt": 1954,
+        "Basement": "Crawl Space",
+        "Stories": 1,
+        "BedRooms": 2,
+        "SquareFeet": 880,
+        "Acreage": 0.19,
+        "AssessedValue": 59400,
+        "PropListType": "Sale",
+        "NotesPublic": "Listed for $85,500. A 896 SF, 2 bedroom, 1.0 bath, Ranch style house. This property is listed with AT HOME WICHITA REAL ESTATE.",
+        "Zoning": "SF-5",
+        "RedevArea": "NO",
+        "OpportunityZone": "NO"
+      },
+      "geometry": {
+        "x": -97.30840873878203,
+        "y": 37.59757004020978
+      }
+    }
+  ],
+  "zipEnrichedAt": "2026-11-16T19:22:44.337Z"
+}

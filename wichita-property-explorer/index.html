@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore Wichita City Real Estate and HUD properties with live municipal records and Google Street View.">
+  <title>Real Estate &amp; HUD Listings</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <link rel="icon" href="assets/wichita-favicon.ico" type="image/x-icon">
+  <script src="theme.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <a class="city-brand" href="https://www.wichita.gov/255/Real-Estate-Services" target="_blank" rel="noopener noreferrer" aria-label="City of Wichita Real Estate Services"><img class="light-logo" src="https://www.wichita.gov/ImageRepository/Document?documentID=31438" alt="City of Wichita" width="142" height="62"><img class="dark-logo" src="https://gismaps.wichita.gov/Images/CityOfWichita-RGB-ColorRev-Horiz.png" alt="City of Wichita" width="142" height="62"></a>
+  <div class="header-title"><h1>Real Estate &amp; HUD Listings</h1></div>
+  <a id="cityAppHeader" href="/city-real-estate/" target="_blank" rel="noopener">City map ↗</a>
+  <button id="themeToggle" type="button" aria-pressed="true">Light mode</button>
+  <a id="helpLink" href="help.html" target="_blank" rel="noopener" aria-label="Help" title="Desktop and mobile help"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 8.8a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 1.9-2.5 3.8"/><circle cx="12" cy="17" r=".65" fill="currentColor" stroke="none"/></svg></a>
+  <a id="cityGisLink" href="https://gis.wichita.gov" target="_blank" rel="noopener noreferrer" aria-label="City GIS website" title="City GIS website"><img class="gis-logo-light" src="assets/city-gis-logo.png" alt="City GIS" width="96" height="48"><img class="gis-logo-dark" src="assets/city-gis-logo-dark.png" alt="City GIS" width="96" height="48"></a>
+</header>
+<main>
+  <section class="intro"><div><p class="eyebrow">PROPERTY EXPLORER</p><h1>Find your place in Wichita.</h1><p>Explore city-owned land and HUD properties, all in one place.</p></div><div class="live"><span></span>Wichita GIS inventory</div></section>
+  <form id="filters" class="filters" aria-label="Filter properties">
+    <fieldset class="toggles"><legend class="sr-only">Property sources</legend><label><input id="city" type="checkbox" checked><span class="dot city"></span>City Real Estate <b id="cityCount">—</b></label><label><input id="hud" type="checkbox" checked><span class="dot hud"></span>HUD properties <b id="hudCount">—</b></label></fieldset>
+    <label class="select">Price<select id="price"><option value="all">Any price</option><option value="100000">Up to $100,000</option><option value="150000">Up to $150,000</option><option value="200000">Up to $200,000</option><option value="unknown">Price on request</option></select></label>
+    <label class="select">Bedrooms<select id="beds"><option value="0">Any</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select></label>
+    <label class="check"><input id="hideContract" type="checkbox" checked>Hide under contract</label><button id="reset" type="button" class="text-button">Reset</button>
+  </form>
+  <div id="notice" class="notice" role="status" hidden></div>
+  <section class="workspace">
+    <section class="inventory" aria-label="Property listings"><div class="results-bar"><div><p id="resultCount" aria-live="polite">Loading properties…</p></div><label class="sort">Sort by<select id="sort"><option value="address">Address</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="area">Building size</option></select></label></div><div id="cards" class="cards"></div><footer><p>Some properties are subject to reversionary rights. Confirm availability and all details with Real Estate Services.</p><a href="https://www.wichita.gov/208/Economic-Development" target="_blank" rel="noopener">Purchasing City-owned Property</a> · <a href="help.html" target="_blank" rel="noopener">Application help</a> · <a href="tel:3162684237">316-268-4237</a> · <a href="https://www.wichita.gov/991/Privacy-Policy" target="_blank" rel="noopener">City privacy policy</a><p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google privacy</a> · <a href="https://www.google.com/intl/en_US/help/terms_maps/" target="_blank" rel="noopener">Google Maps terms</a></p></footer></section>
+    <aside id="propertyDetails" class="property-details-panel" aria-label="Selected property details" hidden></aside>
+  </section>
+  <p id="syncStatus" class="sync-status" role="status">Connecting to live inventory…</p>
+</main>
+<noscript>This application needs JavaScript to load the property inventory and map.</noscript>
+</body></html>
