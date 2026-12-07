@@ -490,3 +490,22 @@ newSearchButton.addEventListener("click", () => {
   addressInput.focus();
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
+
+// Theme preference is independent of address searches.
+(() => {
+  const toggle = document.getElementById("themeToggle");
+  const root = document.documentElement;
+  function syncTheme() {
+    const dark = root.dataset.theme === "dark";
+    const label = dark ? "Switch to light mode" : "Switch to dark mode";
+    toggle.setAttribute("aria-pressed", String(dark));
+    toggle.setAttribute("aria-label", label);
+    toggle.title = label;
+  }
+  toggle.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("wichita-checker-theme", root.dataset.theme); } catch (_) {}
+    syncTheme();
+  });
+  syncTheme();
+})();
