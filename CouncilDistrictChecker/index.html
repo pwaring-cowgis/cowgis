@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Council District Checker | City of Wichita</title>
+  <link rel="icon" href="assets/wichita-favicon.ico?v=2">
+  <meta name="description" content="Find city, county, state, school district, and federal representative information for a Wichita-area address." />
+  <link rel="stylesheet" href="style.css?v=20261013" />
+</head>
+<body>
+  <main class="page-shell">
+    <section class="checker-card card">
+      <img
+        class="city-logo"
+        src="https://www.wichita.gov/ImageRepository/Document?documentID=31438"
+        alt="City of Wichita"
+      />
+      <div id="cityBrand" class="city-brand" hidden>City of Wichita</div>
+
+      <div class="title-block">
+        <h1>Council District Checker</h1>
+        <div class="title-rule" aria-hidden="true"></div>
+      </div>
+
+      <p class="intro-text">Enter an address to find local, county, state, school district, and federal representative information.</p>
+
+      <form id="addressForm" autocomplete="off" novalidate>
+        <div class="form-stack">
+          <div class="field address-field">
+            <label for="address">Address</label>
+            <div class="autocomplete-wrap">
+              <input id="address" name="address" type="text" placeholder="Address Here" required role="combobox" aria-autocomplete="list" aria-controls="suggestions" aria-expanded="false" aria-haspopup="listbox" />
+              <div id="suggestions" class="suggestions" role="listbox" aria-label="Address suggestions" hidden></div>
+            </div>
+          </div>
+
+
+          <button id="searchButton" class="primary-button" type="submit">
+            <span class="button-label">Search</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+        </div>
+      </form>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="resultsCard" class="results-card card" hidden>
+      <div class="results-heading">
+        <div>
+          <div class="eyebrow">SEARCH RESULTS</div>
+          <h2 id="matchedAddress">Address Found</h2>
+        </div>
+        <button id="newSearch" class="secondary-button" type="button">New Search</button>
+      </div>
+
+      <div class="result-sections">
+        <section class="result-group">
+          <h3>City of Wichita</h3>
+          <dl>
+            <div class="result-row"><dt>Council District</dt><dd id="councilDistrict">—</dd></div>
+            <div class="result-row"><dt>Council Member</dt><dd id="councilMember">—</dd></div>
+          </dl>
+          <a id="councilLink" class="result-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Visit Council District Website</a>
+        </section>
+
+        <section class="result-group">
+          <h3>Sedgwick County</h3>
+          <dl>
+            <div class="result-row"><dt>Commission District</dt><dd id="boccDistrict">—</dd></div>
+            <div class="result-row"><dt>Commissioner</dt><dd id="boccRep">—</dd></div>
+          </dl>
+        </section>
+
+        <section class="result-group">
+          <h3>State of Kansas</h3>
+          <dl>
+            <div class="result-row"><dt>House Representative</dt><dd id="houseRep">—</dd></div>
+            <div class="result-row"><dt>Senate Representative</dt><dd id="senateRep">—</dd></div>
+            <div class="result-row"><dt>Board of Education District</dt><dd id="boeDistrict">—</dd></div>
+            <div class="result-row"><dt>Board of Education Representative</dt><dd id="boeRep">—</dd></div>
+          </dl>
+        </section>
+
+        <section class="result-group">
+          <h3>Education</h3>
+          <dl>
+            <div class="result-row"><dt>School District</dt><dd id="usd">—</dd></div>
+            <div class="result-row"><dt>School Board Member</dt><dd id="usdMember">—</dd></div>
+          </dl>
+        </section>
+
+        <section class="result-group">
+          <h3>Federal</h3>
+          <dl>
+            <div class="result-row"><dt>U.S. House District</dt><dd id="usHouseDistrict">—</dd></div>
+            <div class="result-row"><dt>U.S. Representative</dt><dd id="usHouseRep">—</dd></div>
+            <div class="result-row"><dt>U.S. Senator</dt><dd id="usSenator1">—</dd></div>
+            <div class="result-row"><dt>U.S. Senator</dt><dd id="usSenator2">—</dd></div>
+          </dl>
+          <a class="result-link" href="https://www.senate.gov/states/KS/intro.htm" target="_blank" rel="noopener noreferrer">View Current Kansas Senators</a>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">City of Wichita Geographic Information Systems</footer>
+  <script src="app.js?v=20261130-2"></script>
+</body>
+</html>

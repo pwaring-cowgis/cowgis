@@ -1,0 +1,310 @@
+:root {
+  --wichita-blue: #005277;
+  --wichita-sky: #00B0F5;
+  --wichita-gold: #E1BC00;
+  --wichita-black: #000000;
+  --wichita-gray: #787878;
+  --wichita-light-gray: #E1E1E1;
+  --ink: #002f4a;
+  --muted: #68747a;
+  --page: #eef1f4;
+  --card: #ffffff;
+  --line: #c7d2da;
+  --success: #287a4d;
+  --danger: #a32b2b;
+  --shadow: 0 12px 34px rgba(0, 42, 66, .10);
+}
+
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    background:
+        linear-gradient(
+            rgba(255, 255, 255, 0.18),
+            rgba(255, 255, 255, 0.18)
+        ),
+        url("https://gismaps.wichita.gov/Images/CityHall_Centered.jpg");
+
+    background-color: var(--page);
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+[hidden] { display: none !important; }
+
+.page-shell {
+  width: min(600px, calc(100% - 40px));
+  margin: 28px auto 48px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.checker-card {
+  padding: 36px 26px 26px;
+}
+
+.city-logo {
+  display: block;
+  width: 190px;
+  max-width: 55%;
+  height: auto;
+  object-fit: contain;
+  object-position: left center;
+  margin: 0 0 32px 0;
+}
+.city-brand {
+  margin-bottom: 32px;
+  color: var(--wichita-blue);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.title-block h1 {
+  margin: 0;
+  color: #002a52;
+  font-size: clamp(1.7rem, 5vw, 2rem);
+  line-height: 1.15;
+  font-weight: 750;
+}
+
+.title-rule {
+  width: 78px;
+  height: 4px;
+  margin-top: 13px;
+  background: var(--wichita-blue);
+}
+
+.intro-text {
+  margin: 26px 0 24px;
+  color: var(--muted);
+  line-height: 1.5;
+  font-size: .96rem;
+}
+
+.form-stack {
+  display: grid;
+  gap: 21px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 8px;
+  color: #002a52;
+  font-size: .92rem;
+  font-weight: 700;
+}
+
+input {
+  width: 100%;
+  height: 39px;
+  border: 1px solid #b9c6d2;
+  border-radius: 7px;
+  padding: 8px 13px;
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+input::placeholder { color: #7d858b; }
+
+input:focus {
+  border-color: var(--wichita-sky);
+  box-shadow: 0 0 0 3px rgba(0, 176, 245, .14);
+}
+
+.primary-button,
+.secondary-button {
+  border-radius: 7px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .08s ease, background .15s ease, border-color .15s ease;
+}
+
+.primary-button {
+  width: 100%;
+  min-height: 38px;
+  border: 0;
+  padding: 8px 22px;
+  background: var(--wichita-blue);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.primary-button:hover { background: #003f5b; }
+.primary-button:active,
+.secondary-button:active { transform: translateY(1px); }
+.primary-button:disabled { opacity: .7; cursor: wait; }
+
+.secondary-button {
+  min-height: 38px;
+  border: 1px solid var(--wichita-blue);
+  padding: 7px 14px;
+  background: #fff;
+  color: var(--wichita-blue);
+}
+.secondary-button:hover { background: #f2f9fc; }
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255,255,255,.45);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  display: none;
+}
+.loading .spinner { display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.autocomplete-wrap { position: relative; }
+.suggestions {
+  position: absolute;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  max-height: 280px;
+  overflow: auto;
+  background: #fff;
+  border: 1px solid #b9c6d2;
+  border-radius: 7px;
+  box-shadow: 0 12px 24px rgba(0,0,0,.13);
+}
+.suggestion-item {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid #e8eef0;
+  background: #fff;
+  color: var(--ink);
+  text-align: left;
+  padding: 11px 13px;
+  font: inherit;
+  cursor: pointer;
+}
+.suggestion-item:last-child { border-bottom: 0; }
+.suggestion-item:hover,
+.suggestion-item.active { background: rgba(0, 176, 245, .08); }
+
+.status {
+  min-height: 20px;
+  margin-top: 15px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+.status.error { color: var(--danger); font-weight: 600; }
+.status.success { color: var(--success); }
+
+.results-card {
+  margin-top: 22px;
+  padding: 26px;
+}
+
+.results-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--wichita-light-gray);
+}
+
+.eyebrow {
+  color: var(--wichita-blue);
+  font-size: .72rem;
+  letter-spacing: .16em;
+  font-weight: 800;
+}
+
+#matchedAddress {
+  margin: 6px 0 0;
+  color: #002a52;
+  font-size: clamp(1.2rem, 4vw, 1.55rem);
+  line-height: 1.2;
+}
+
+.result-sections {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.result-group {
+  border: 1px solid var(--wichita-light-gray);
+  border-radius: 9px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.result-group h3 {
+  margin: 0;
+  padding: 11px 14px;
+  background: var(--wichita-blue);
+  color: #fff;
+  font-size: .96rem;
+}
+
+.result-group dl { margin: 0; padding: 4px 14px; }
+.result-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid #edf0f2;
+}
+.result-row:last-child { border-bottom: 0; }
+.result-row dt { color: var(--muted); font-weight: 600; }
+.result-row dd { margin: 0; color: var(--ink); font-weight: 700; text-align: right; }
+.result-row dd, #matchedAddress { overflow-wrap: anywhere; }
+
+.result-link {
+  display: block;
+  margin: 0 14px 14px;
+  padding: 9px 12px;
+  border-radius: 7px;
+  background: var(--wichita-sky);
+  color: #002a52;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 750;
+}
+.result-link:hover { filter: brightness(.96); }
+
+.site-footer {
+  width: min(600px, calc(100% - 40px));
+  margin: -22px auto 26px;
+  color: #737d82;
+  text-align: center;
+  font-size: .78rem;
+  background: rgba(255, 255, 255, .92);
+  border-radius: 7px;
+  padding: 8px;
+}
+
+@media (max-width: 600px) {
+  .page-shell { width: min(100% - 24px, 600px); margin-top: 14px; }
+  .checker-card, .results-card { padding: 22px 18px; border-radius: 13px; }
+  .city-logo { width: 170px; margin-bottom: 26px; }
+  .results-heading { flex-direction: column; }
+  .secondary-button { width: 100%; }
+  .result-row { grid-template-columns: 1fr; gap: 3px; }
+  .result-row dd { text-align: left; }
+  .site-footer { width: calc(100% - 24px); margin-top: -8px; }
+}
