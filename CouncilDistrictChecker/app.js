@@ -42,13 +42,14 @@ let activeSuggestion = -1;
 let currentSuggestions = [];
 let suggestionVersion = 0;
 const REQUEST_TIMEOUT_MS = 15000;
+const US_HOUSE_TIMEOUT_MS = 30000;
 
-async function requestJSON(url, signal) {
+async function requestJSON(url, signal, timeoutMs = REQUEST_TIMEOUT_MS) {
   const controller = new AbortController();
   const abort = () => controller.abort();
   if (signal?.aborted) controller.abort();
   signal?.addEventListener("abort", abort, { once: true });
-  const timer = setTimeout(abort, REQUEST_TIMEOUT_MS);
+  const timer = setTimeout(abort, timeoutMs);
   try {
     const response = await fetch(url, { signal: controller.signal });
     if (!response.ok) throw new Error(`Request failed (${response.status})`);
@@ -315,7 +316,7 @@ async function geocodeAddress(address) {
   return candidate;
 }
 
-async function queryLayer(url, point, outFields) {
+async function queryLayer(url, point, outFields, timeoutMs = REQUEST_TIMEOUT_MS) {
   const geometry = JSON.stringify({
     x: point.x,
     y: point.y,
@@ -333,9 +334,25 @@ async function queryLayer(url, point, outFields) {
     returnGeometry: "false"
   });
 
-  const data = await requestJSON(`${url}/query?${params}`);
+  const data = await requestJSON(`${url}/query?${params}`, undefined, timeoutMs);
   if (!Array.isArray(data.features)) throw new Error("Invalid layer response");
   return data.features[0]?.attributes || null;
+}
+
+// Warm the external service without blocking address entry or search.
+const warmupParams = new URLSearchParams({ f: "json", where: "1=0", returnCountOnly: "true" });
+void requestJSON(`${LAYERS.usHouse}/query?${warmupParams}`, undefined, US_HOUSE_TIMEOUT_MS)
+  .catch(error => console.debug("U.S. House service warmup failed:", error));
+
+async function queryUSHouse(point) {
+  const fields = ["DISTRICT", "CD119FP", "FIRSTNAME", "MIDDLENAME", "LASTNAME", "WEBSITEURL"];
+  try {
+    return await queryLayer(LAYERS.usHouse, point, fields, US_HOUSE_TIMEOUT_MS);
+  } catch (error) {
+    console.warn("U.S. House lookup failed; retrying:", error);
+    await new Promise(resolve => setTimeout(resolve, 500));
+    return queryLayer(LAYERS.usHouse, point, fields, US_HOUSE_TIMEOUT_MS);
+  }
 }
 
 function valueOrDash(value) {
@@ -426,7 +443,7 @@ form.addEventListener("submit", async (event) => {
       queryLayer(LAYERS.senate, point, ["SenRepNM"]),
       queryLayer(LAYERS.usd, point, ["USDistNO", "DistName", "Member", "USMemDistNO"]),
       queryLayer(LAYERS.boe, point, ["BOEDistNO", "BOERepNM"]),
-      queryLayer(LAYERS.usHouse, point, ["DISTRICT", "CD119FP", "FIRSTNAME", "MIDDLENAME", "LASTNAME", "WEBSITEURL"])
+      queryUSHouse(point)
     ]);
 
     const keys = ["council", "bocc", "house", "senate", "usd", "boe", "usHouse"];
