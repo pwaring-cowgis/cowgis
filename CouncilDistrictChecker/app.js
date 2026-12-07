@@ -495,17 +495,19 @@ newSearchButton.addEventListener("click", () => {
 (() => {
   const toggle = document.getElementById("themeToggle");
   const root = document.documentElement;
+  const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+  let preference = root.dataset.themePreference || "system";
   function syncTheme() {
-    const dark = root.dataset.theme === "dark";
-    const label = dark ? "Switch to light mode" : "Switch to dark mode";
-    toggle.setAttribute("aria-pressed", String(dark));
-    toggle.setAttribute("aria-label", label);
-    toggle.title = label;
+    root.dataset.themePreference = preference;
+    root.dataset.theme = preference === "system" ? (systemTheme.matches ? "dark" : "light") : preference;
+    toggle.value = preference;
   }
-  toggle.addEventListener("click", () => {
-    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-    try { localStorage.setItem("wichita-checker-theme", root.dataset.theme); } catch (_) {}
+  toggle.addEventListener("change", () => {
+    preference = toggle.value;
+    try { localStorage.setItem("wichita-checker-theme", preference); } catch (_) {}
     syncTheme();
   });
+  if (systemTheme.addEventListener) systemTheme.addEventListener("change", syncTheme);
+  else systemTheme.addListener(syncTheme);
   syncTheme();
 })();

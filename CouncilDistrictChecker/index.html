@@ -6,16 +6,25 @@
   <title>Council District Checker | City of Wichita</title>
   <link rel="icon" href="assets/wichita-favicon.ico?v=2">
   <meta name="description" content="Find city, county, state, school district, and federal representative information for a Wichita-area address." />
-  <script>try { if (localStorage.getItem("wichita-checker-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (_) {}</script>
-  <link rel="stylesheet" href="style.css?v=20261207-dark" />
+  <script>
+    (() => {
+      let preference = "system";
+      try { preference = localStorage.getItem("wichita-checker-theme") || "system"; } catch (_) {}
+      if (!["system", "light", "dark"].includes(preference)) preference = "system";
+      document.documentElement.dataset.themePreference = preference;
+      document.documentElement.dataset.theme = preference === "system" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : preference;
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css?v=20261207-system" />
 </head>
 <body>
   <main class="page-shell">
     <section class="checker-card card">
-      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
-        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/></svg>
-        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-      </button>
+      <select id="themeToggle" class="theme-toggle" aria-label="Appearance" title="Appearance">
+        <option value="system">System Default</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
       <img class="city-logo reverse-logo" src="https://gismaps.wichita.gov/Images/CityOfWichita-RGB-ColorRev-Horiz.png" alt="City of Wichita" />
       <img
         class="city-logo standard-logo"
@@ -112,6 +121,6 @@
   </main>
 
   <footer class="site-footer">City of Wichita Geographic Information Systems</footer>
-  <script src="app.js?v=20261207-dark"></script>
+  <script src="app.js?v=20261207-system"></script>
 </body>
 </html>

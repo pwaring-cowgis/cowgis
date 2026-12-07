@@ -311,15 +311,14 @@ input:focus {
 
 /* Theme control and dark palette */
 .checker-card { position: relative; }
-.theme-toggle { position: absolute; top: 24px; right: 26px; width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--card); color: var(--ink); cursor: pointer; }
+.theme-toggle { position: absolute; top: 24px; right: 26px; max-width: 43%; min-height: 36px; padding: 6px 8px; font: inherit; font-size: .82rem; border: 1px solid var(--line); border-radius: 7px; background: var(--card); color: var(--ink); cursor: pointer; }
 .theme-toggle:hover { border-color: var(--wichita-sky); }
 .theme-toggle:focus-visible { outline: 3px solid var(--wichita-sky); outline-offset: 3px; }
-.theme-toggle svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.reverse-logo, .theme-toggle .sun-icon { display: none; }
+.reverse-logo { display: none; }
 :root[data-theme="dark"] { color-scheme: dark; --ink: #edf3f7; --muted: #bdc9d2; --page: #14191f; --card: #202830; --line: #52616d; --wichita-light-gray: #45535e; --success: #8cdeb0; --danger: #ffaaaa; --shadow: 0 12px 34px rgba(0,0,0,.35); }
 [data-theme="dark"] body { background-image: linear-gradient(rgba(12,18,24,.68),rgba(12,18,24,.68)),url("https://gismaps.wichita.gov/Images/CityHall_Centered.jpg"); }
-[data-theme="dark"] .standard-logo, [data-theme="dark"] .moon-icon { display: none; }
-[data-theme="dark"] .reverse-logo, [data-theme="dark"] .sun-icon { display: block; }
+[data-theme="dark"] .standard-logo { display: none; }
+[data-theme="dark"] .reverse-logo { display: block; }
 [data-theme="dark"] .title-block h1, [data-theme="dark"] .field label, [data-theme="dark"] #matchedAddress { color: var(--ink); }
 [data-theme="dark"] .city-brand, [data-theme="dark"] .eyebrow { color: #78d5ff; }
 [data-theme="dark"] .title-rule { background: var(--wichita-gold); }
