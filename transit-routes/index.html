@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Wichita Transit | Routes & Stops</title>
+    <link rel="icon" href="wichita-favicon.ico">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://js.arcgis.com/4.33/esri/themes/light/main.css">
+    <script src="https://js.arcgis.com/4.33/"></script>
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <header><img src="https://gismaps.wichita.gov/Images/CityOfWichita-RGB-ColorRev-Horiz.png"
+            alt="City of Wichita"><label>Theme <select id="theme">
+                <option value="system">System</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+            </select></label></header>
+    <main>
+        <aside>
+            <h1>Routes &amp; Stops</h1>
+            <p class="muted">Select a route, then a stop for upcoming departures.</p>
+            <div id="nav"><button id="back" hidden>Back</button><button id="refresh">Refresh</button></div>
+            <h2 id="heading">Bus routes</h2><input id="search" type="search" placeholder="Find a route"
+                aria-label="Filter list">
+            <p id="status" role="status"></p>
+            <div id="list"></div><a id="source" target="_blank" rel="noopener">Open Wichita Transit page ↗</a>
+        </aside>
+        <section>
+            <div id="map" aria-label="Wichita transit map"></div>
+            <div id="mapnote" role="status">Loading map data…</div>
+        </section>
+    </main>
+</body>
+
+</html>
