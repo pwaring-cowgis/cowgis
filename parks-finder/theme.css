@@ -83,9 +83,11 @@
 :root[data-theme="dark"] .inline-info .detail-note{color:#b8cbb0}
 :root[data-theme="dark"] .collapse-details{color:#dce9d8}
 #theme-select{font:inherit;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:6px;padding:7px 4px;max-width:90px}
-:root[data-theme="dark"] .brand-logo{background:#fff;border-radius:5px;padding:3px}
+.site-header .brand-logo-dark{display:none}
+:root[data-theme="dark"] .site-header .brand-logo-light{display:none}
+:root[data-theme="dark"] .site-header .brand-logo-dark{display:block}
 :root[data-theme="dark"] .leaflet-control-zoom a{color:var(--ink)!important}
 :root[data-theme="dark"] .leaflet-control-attribution a{color:#a8d5ed}
 :root[data-theme="dark"] .leaflet-container{background:#202c25}
-:root[data-theme="dark"] .leaflet-tile-pane .leaflet-layer.wichita-street{filter:brightness(.78) saturate(.8)}
+
 @media(max-width:760px){.site-header{gap:8px;padding:0 10px}.site-header nav{gap:6px}#theme-select{font-size:11px;max-width:72px}.site-header .brand-logo{max-width:100px}}
