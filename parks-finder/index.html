@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wichita Park Finder — Find your kind of outside</title>
+  <meta name="description" content="Find Wichita parks, trails, playgrounds, and places to play. Explore live City of Wichita park data by activity and distance.">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="workspace.css">
+  <link rel="stylesheet" href="tabs.css">
+  <link rel="stylesheet" href="park-details.css">
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme.js"></script>
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script defer src="app.js"></script>
+  <link rel="icon" type="image/x-icon" href="assets/wichita-favicon.ico">
+</head>
+<body>
+  <a class="skip" href="#results">Skip to parks</a>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Wichita Park Finder home"><img class="brand-logo" src="assets/wichita-parks-rec-logo.png" alt="Parks & Recreation — City of Wichita" width="824" height="419"></a>
+    <nav aria-label="Main navigation"><h1 class="nav-active">Park finder</h1><a href="https://www.wichita.gov/" target="_blank" rel="noopener">City of Wichita <span aria-hidden="true">↗</span></a><a id="feedback-link" class="feedback-link">Feedback</a><select id="theme-select" aria-label="Color theme" title="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></nav>
+  </header>
+  <main>
+    <section class="control-bar" aria-label="Search and filter parks">
+        <div class="search-panel">
+          <label for="search">Where would you like to explore?</label>
+          <form id="search-form" class="search-box"><span data-icon="search"></span><input id="search" placeholder="Address, place, or park name" autocomplete="off"><button type="submit" aria-label="Search address or park"><span data-icon="arrow"></span></button></form>
+          <div id="suggestions" class="suggestions" aria-label="Search results" hidden></div>
+          <div class="location-actions"><button id="locate"><span data-icon="locate"></span> Use my location</button><button id="pick"><span data-icon="pin"></span> Choose on map</button></div>
+          <div id="origin-row" class="origin-row" hidden><span data-icon="pin"></span><span id="origin-label"></span><button id="clear-origin" aria-label="Clear search location">×</button></div>
+          <div class="distance-row"><label for="radius">Search distance</label><select id="radius"><option value="1">1 mile</option><option value="2" selected>2 miles</option><option value="5">5 miles</option><option value="10">10 miles</option><option value="15">15 miles</option><option value="all">Any distance</option></select></div>
+          <p id="distance-note" class="small-note">Choose a location to find your nearest parks.</p>
+        </div>
+    </section>
+    <section class="explorer map-visible" aria-label="Explore Wichita parks">
+      <nav class="tool-tabs" role="tablist" aria-label="Park finder tools" aria-orientation="vertical">
+        <button id="tab-parks" class="tool-tab" role="tab" aria-selected="true" aria-controls="panel-parks" data-panel="parks"><span data-icon="tree"></span><span>Parks</span></button>
+        <button id="tab-filters" class="tool-tab" role="tab" aria-selected="false" aria-controls="panel-filters" data-panel="filters" tabindex="-1"><span data-icon="filter"></span><span>Filters</span><span id="tab-filter-count" class="tab-badge" hidden></span></button>
+        <button id="tab-programs" class="tool-tab" role="tab" aria-selected="false" aria-controls="panel-programs" data-panel="programs" tabindex="-1"><span data-icon="calendar"></span><span>Programs</span></button>
+      </nav>
+      <aside class="sidebar">
+        <section id="panel-parks" class="tool-panel parks-panel" role="tabpanel" aria-labelledby="tab-parks">
+        <div class="results-heading"><div><h2 id="result-count" aria-live="polite">Finding your parks…</h2><p id="result-description">Live data from the City of Wichita</p></div><label class="sort-label"><span class="sr-only">Sort parks</span><select id="sort"><option value="name">A–Z</option><option value="distance">Nearest</option></select></label></div>
+        <div id="results" class="results" tabindex="-1"><div class="loading"><span class="spinner"></span>Getting the lay of the land…</div></div>
+        </section>
+        <section id="panel-filters" class="tool-panel filter-tab-panel" role="tabpanel" aria-labelledby="tab-filters" hidden>
+          <div class="panel-title"><p class="eyebrow">MAKE IT YOURS</p><h2>Park activities & amenities</h2><p>Choose what you’d like to find. The map and park list update together.</p></div>
+        <div class="activity-panel"><div class="section-heading"><h2>What’s your kind of park?</h2><button id="all-filters">All activities <span id="filter-count"></span> <span aria-hidden="true">↗</span></button></div><div id="quick-filters" class="chips"></div><div id="active-filters" class="active-filters"></div></div>
+          <fieldset class="match-options"><legend class="sr-only">How to match activities</legend><label><input type="radio" name="match" value="all" checked> Match all</label><label><input type="radio" name="match" value="any"> Match any</label></fieldset>
+          <div id="filter-grid"></div>
+          <div class="filter-tab-actions"><button id="clear-filters" class="text-button">Clear activities</button><button class="primary" data-show-panel="parks">Show parks <span id="filter-result-count"></span> →</button></div>
+        </section>
+        <section id="panel-programs" class="tool-panel program-tab-panel" role="tabpanel" aria-labelledby="tab-programs" hidden>
+          <div class="panel-title"><p class="eyebrow">MORE WAYS TO PLAY</p><h2>Programs & classes</h2><p>Find your next class, league, or new favorite thing.</p></div>
+          <div class="program-feature"><span data-icon="calendar"></span><div><strong>Wichita Parks & Recreation</strong><span>Live registration catalog</span></div><span class="status-dot"></span></div>
+          <form id="program-form" class="program-form" action="https://kswichitaweb.myvscloud.com/webtrac/web/search.html" method="get" target="_blank" rel="noopener">
+            <input type="hidden" name="module" value="AR"><input type="hidden" name="Action" value="Start"><input type="hidden" name="keywordoption" value="Match One"><input type="hidden" name="display" value="Detail"><input type="hidden" name="arwebsearch_buttonsearch" value="yes">
+            <label for="program-keyword">What are you interested in?</label><div class="program-search"><span data-icon="search"></span><input id="program-keyword" name="keyword" placeholder="e.g. pickleball, yoga, pottery" required maxlength="120"></div>
+            <a id="program-link" class="primary" href="https://kswichitaweb.myvscloud.com/webtrac/web/search.html" target="_blank" rel="noopener">Search programs <span aria-hidden="true">↗</span></a><p class="program-handoff-note">Opens matching results in WebTrac in a new tab.</p>
+          </form>
+          <div class="program-topics"><h3>A little inspiration</h3><div><button data-program-keyword="pickleball">Pickleball</button><button data-program-keyword="swim">Swimming</button><button data-program-keyword="yoga">Yoga</button><button data-program-keyword="pottery">Pottery</button><button data-program-keyword="dance">Dance</button><button data-program-keyword="camp">Camps</button></div></div>
+          <div class="program-how"><h3>Your next step</h3><p>Search results open in Wichita’s WebTrac registration site. There you can choose a location, age, or season, check availability, and register.</p><a href="https://kswichitaweb.myvscloud.com/webtrac/web/search.html" target="_blank" rel="noopener">Browse the full catalog ↗</a></div>
+          <p class="program-scope">Park distance and amenity filters apply to the park map. Program schedules and registration are managed in WebTrac.</p>
+        </section>
+        <div class="data-footer"><span class="status-dot"></span><span id="data-status">Connecting to Wichita parks</span><button id="reset">Reset all</button></div>
+      </aside>
+      <section class="map-panel" aria-label="Map of Wichita parks"><div id="map"></div><div class="map-top"><span class="map-label"><span class="status-dot"></span> WICHITA, KANSAS</span><button id="fit" class="map-button" title="Show matching parks"><span data-icon="expand"></span> Fit parks</button></div><div id="map-instruction" class="map-instruction" hidden>Click anywhere on the map to search nearby. <button id="cancel-pick">Cancel</button></div><div class="map-bottom"><span><i class="legend-square"></i> Park boundaries <i class="legend-dot"></i> Matching parks</span><button id="basemap" class="map-button" aria-label="Switch to Wichita aerial imagery with labels"><span data-icon="layers"></span> Aerial + labels</button></div><button id="mobile-toggle" class="mobile-toggle">Show park list</button></section>
+    </section>
+    <footer class="page-footer"><span>Live park information from the City of Wichita.</span><span>Wichita Park Finder <span aria-hidden="true">·</span> City of Wichita data</span></footer>
+  </main>
+
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
+
