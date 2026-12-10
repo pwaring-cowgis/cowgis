@@ -1,4 +1,0 @@
-Wichita Transit Routes & Stops - initial integration test
-Upload folder to GitHub Pages or IIS. No build required.
-InfoPoint HTML is fetched directly and parsed for route and stop links. If CORS blocks it, the app displays a source link instead of invented departures. A same-origin proxy may be configured via window.TRANSIT_CONFIG before app.js; proxy must restrict allowed upstream URLs to Wichita InfoPoint.
-Map displays existing Wichita basemap. Route and stop geometry is NOT bundled: configure routesGeoJSON and stopsGeoJSON in window.TRANSIT_CONFIG before app.js. GeoJSON properties: route_id, route_name, stop_id, stop_name (IDs must match InfoPoint). This is an integration test, not a complete mapped transit viewer. Favicon is a custom bus icon, not official City favicon. No live vehicle or ticket integration. Live browser and CORS testing unavailable in build environment.
