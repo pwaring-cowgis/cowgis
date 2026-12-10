@@ -1,0 +1,28 @@
+ *{box-sizing:border-box}
+body{margin:0;background:#f2f5f7;color:#20323d;font:16px system-ui,sans-serif}
+header{background:#005277;border-bottom:4px solid #e8b536;padding:22px max(24px,calc((100% - 640px)/2))}
+header img{width:220px;max-width:100%}
+main{max-width:640px;margin:32px auto;background:white;padding:28px;border:1px solid #dce3e7;border-radius:12px}
+h1{font-size:26px;margin:0 0 24px}
+label{display:block;font-weight:600;margin:12px 0 6px}
+input,button{font:inherit;border-radius:6px;padding:12px;width:100%}
+input{border:1px solid #9caeb8;min-width:0}
+button{cursor:pointer;border:1px solid #005277;background:white;color:#005277;margin-top:12px;font-weight:600}
+button.primary{background:#005277;color:white}
+button.small{width:auto;padding:7px 12px}
+ .right{text-align:right}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+small{color:#52616b}
+hr{border:0;border-top:1px solid #ddd;margin:24px 0}
+footer{text-align:center;color:#005277;padding:16px}
+#status{min-height:1.4em}
+ @media(max-width:680px){main{margin:16px;padding:20px}
+}
+@media(max-width:350px){.grid{grid-template-columns:1fr}
+}
+
+html[data-theme=dark] { color-scheme: dark; }
+html[data-theme=dark] body { background: #102029; color: #edf5f8; }
+html[data-theme=dark] main, html[data-theme=dark] input, html[data-theme=dark] button { background: #172a34; color: #edf5f8; border-color: #39535f; }
+html[data-theme=dark] button.primary { background: #005277; color: white; }
+html[data-theme=dark] small { color: #b5c9d2; }

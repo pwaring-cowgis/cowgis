@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Wichita Transit Trip Planner
+  </title>
+  <link href="wichita-favicon.ico" rel="icon"/>
+  <link href="style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <main>
+   <h1>
+    Plan your bus trip
+   </h1>
+   <form id="trip">
+    <label for="from">
+     From
+    </label>
+    <input id="from" placeholder="Enter address or business name" required=""/>
+    <div class="right">
+     <button class="small" id="swap" type="button">
+      ↕ Swap locations
+     </button>
+    </div>
+    <label for="to">
+     To
+    </label>
+    <input id="to" placeholder="Enter address or business name" required=""/>
+    <small>
+     Example: Burger King or Exploration Place
+    </small>
+    <hr/>
+    <strong>
+     Depart at
+    </strong>
+    <div class="grid">
+     <div>
+      <label for="date">
+       Departure date
+      </label>
+      <input id="date" required="" type="date"/>
+     </div>
+     <div>
+      <label for="time">
+       Departure time
+      </label>
+      <input id="time" required="" type="time"/>
+     </div>
+    </div>
+    <button class="primary" type="submit">
+     Plan My Trip ↗
+    </button>
+    <button id="copy" type="button">
+     Copy Trip Link
+    </button>
+    <button id="clear" type="button">
+     Clear locations
+    </button>
+    <p id="status" role="status">
+    </p>
+   </form>
+  </main>
+  <script src="app.js">
+  </script>
+  <script src="../child-theme.js">
+  </script>
+ </body>
+</html>

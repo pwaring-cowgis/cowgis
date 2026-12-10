@@ -1,0 +1,41 @@
+:root {
+    color-scheme: light;
+    --bg: #f4f7f8;
+    --panel: #fff;
+    --ink: #182c36;
+    --muted: #526875;
+    --line: #d4e0e5;
+    --accent: #005277;
+}
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #102029;
+    --panel: #172a34;
+    --ink: #edf5f8;
+    --muted: #b5c9d2;
+    --line: #39535f;
+    --accent: #8bd8fa;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; height: 100dvh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font: 16px system-ui, sans-serif; }
+header { background: #172a34; color: white; border-bottom: 3px solid #e8b536; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; padding-top: max(12px, env(safe-area-inset-top)); }
+header img { width: 160px; max-width: 48%; }
+header label { font-size: 12px; }
+select, button { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+button { cursor: pointer; }
+button:focus-visible, select:focus-visible { outline: 3px solid #e8b536; outline-offset: 2px; }
+main { flex: 1; overflow: auto; width: min(100%, 650px); margin: auto; padding: 24px 18px; }
+h1 { font-size: 26px; margin: 0 0 8px; }
+.muted, small { color: var(--muted); }
+.cards { display: grid; gap: 12px; margin: 24px 0; }
+.cards button { display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 14px; text-align: left; padding: 16px; }
+.cards strong, .cards small { display: block; }
+.cards small { margin-top: 5px; font-size: 13px; }
+.symbol { background: #005277; color: white; border-radius: 10px; display: grid; place-items: center; height: 48px; font-size: 26px; }
+#workspace { flex: 1; min-height: 0; overflow: auto; }
+iframe { width: 100%; height: 100%; border: 0; display: block; }
+article { max-width: 650px; margin: auto; padding: 24px; }
+nav { display: flex; background: var(--panel); border-top: 1px solid var(--line); padding: 6px 4px max(6px, env(safe-area-inset-bottom)); }
+nav button { flex: 1; min-width: 0; border: 0; font-size: 13px; padding: 12px 2px; }
+nav button[aria-current="page"] { background: #005277; color: white; font-weight: 600; }

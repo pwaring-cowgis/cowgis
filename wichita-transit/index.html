@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#172a34">
+    <title>Wichita Transit</title>
+    <link rel="icon" href="wichita-favicon.ico">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header>
+        <img src="https://gismaps.wichita.gov/Images/CityOfWichita-RGB-ColorRev-Horiz.png" alt="City of Wichita">
+        <label>Theme <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    </header>
+    <main id="home">
+        <h1>Wichita Transit</h1>
+        <p class="muted">Your connection to Wichita.</p>
+        <div class="cards">
+            <button data-page="trips"><span class="symbol">&#8599;</span><span><strong>Plan a Trip</strong><small>Find bus directions to your destination</small></span><span aria-hidden="true">&#8250;</span></button>
+            <button data-page="routes"><span class="symbol">&#9678;</span><span><strong>Routes &amp; Stops</strong><small>Explore routes and upcoming departures</small></span><span aria-hidden="true">&#8250;</span></button>
+            <button data-page="tracking"><span class="symbol">&#9673;</span><span><strong>Track My Bus</strong><small>Real-time bus locations &middot; Coming soon</small></span><span aria-hidden="true">&#8250;</span></button>
+            <button data-page="tickets"><span class="symbol">&#9636;</span><span><strong>Purchase Tickets</strong><small>Bus fares and passes &middot; Coming soon</small></span><span aria-hidden="true">&#8250;</span></button>
+        </div>
+        <button id="install" hidden>Install Wichita Transit</button>
+        <p id="install-note" class="muted">On iPhone, use Safari's Share menu and Add to Home Screen.</p>
+    </main>
+    <section id="workspace" hidden aria-label="Transit tools">
+        <iframe id="trips" title="Plan a Trip" hidden></iframe>
+        <iframe id="routes" title="Routes and Stops" hidden></iframe>
+        <article id="tracking" hidden><h1>Track My Bus</h1><p>Real-time bus locations are not yet available in this application.</p></article>
+        <article id="tickets" hidden><h1>Purchase Tickets</h1><p>Online ticket purchasing will be available here once the vendor connection is ready.</p></article>
+    </section>
+    <nav aria-label="Main navigation">
+        <button data-page="home" aria-current="page">Home</button>
+        <button data-page="trips">Trips</button>
+        <button data-page="routes">Routes</button>
+        <button data-page="tracking">Track</button>
+        <button data-page="tickets">Tickets</button>
+    </nav>
+</body>
+</html>
