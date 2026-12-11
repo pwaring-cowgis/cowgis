@@ -7,11 +7,40 @@
     <title>Wichita Transit</title>
     <link rel="icon" href="wichita-favicon.ico">
     <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="apple-touch-startup-image" href="startup-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="startup-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="startup-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="startup-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="startup-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="startup-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="startup-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="startup-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="startup-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="startup-1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="startup-1080x2340.png" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="stylesheet" href="style.css">
+    <style>
+        #startup { position: fixed; inset: 0; z-index: 9999; background: white; display: grid; place-content: center; justify-items: center; gap: 24px; }
+        #startup img { width: min(82vw, 440px); height: auto; }
+        #startup .spinner { width: 28px; height: 28px; border: 3px solid #dce8ed; border-top-color: #005277; border-radius: 50%; animation: spin .8s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @media (prefers-reduced-motion: reduce) { #startup .spinner { animation: none; } }
+    </style>
     <script src="app.js" defer></script>
 </head>
 <body>
+    <div id="startup" role="status" aria-label="Loading Wichita Transit">
+        <img src="CoW_Transit.jpg" alt="Wichita Transit">
+        <span class="spinner" aria-hidden="true"></span>
+    </div>
+    <script>
+        // Fail-safe: never leave the interface covered if startup fails.
+        window.setTimeout(() => { document.getElementById('startup').hidden = true; }, 8000);
+        window.addEventListener('load', () => {
+            document.getElementById('startup').hidden = true;
+        }, { once: true });
+    </script>
     <header>
         <img src="https://gismaps.wichita.gov/Images/CityOfWichita-RGB-ColorRev-Horiz.png" alt="City of Wichita">
         <label>Theme <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>

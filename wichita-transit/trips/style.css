@@ -26,3 +26,14 @@ html[data-theme=dark] body { background: #102029; color: #edf5f8; }
 html[data-theme=dark] main, html[data-theme=dark] input, html[data-theme=dark] button { background: #172a34; color: #edf5f8; border-color: #39535f; }
 html[data-theme=dark] button.primary { background: #005277; color: white; }
 html[data-theme=dark] small { color: #b5c9d2; }
+
+/* Prevent native iOS date/time controls from overflowing their grid cells. */
+.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid > div { min-width: 0; }
+.grid input { display: block; width: 100%; min-width: 0; max-width: 100%; }
+input[type="date"], input[type="time"] { -webkit-appearance: none; appearance: none; min-height: 48px; }
+input::-webkit-date-and-time-value { text-align: center; min-width: 0; }
+@media (max-width: 480px) {
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    main { margin: 12px; padding: 16px; }
+}

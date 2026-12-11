@@ -43,3 +43,9 @@ article { max-width: 650px; margin: auto; padding: 24px; }
 nav { display: flex; background: var(--panel); border-top: 1px solid var(--line); padding: 6px 4px max(6px, env(safe-area-inset-bottom)); }
 nav button { flex: 1; min-width: 0; border: 0; font-size: 13px; padding: 12px 2px; }
 nav button[aria-current="page"] { background: #005277; color: white; font-weight: 600; }
+
+/* Keep the header and navigation outside the scrollable tool frame. */
+body { height: 100vh; height: 100dvh; overflow: hidden; }
+header, nav { flex-shrink: 0; }
+#workspace { min-width: 0; overflow: hidden; }
+iframe { min-width: 0; max-width: 100%; }
