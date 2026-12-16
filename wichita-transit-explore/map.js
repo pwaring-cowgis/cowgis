@@ -18,8 +18,8 @@ if (typeof require !== 'function') {
     $('map-status').textContent = 'Map library unavailable. Trip planning still works.';
 } else require([
     'esri/Map', 'esri/views/MapView', 'esri/layers/TileLayer', 'esri/layers/FeatureLayer',
-    'esri/Graphic', 'esri/geometry/Point', 'esri/rest/locator'
-], (Map, MapView, TileLayer, FeatureLayer, Graphic, Point, locator) => {
+    'esri/Graphic', 'esri/geometry/Point'
+], (Map, MapView, TileLayer, FeatureLayer, Graphic, Point) => {
     const routes = new FeatureLayer({ url: TRANSIT + '/20', popupEnabled: false, visible: false });
     const stops = new FeatureLayer({ url: TRANSIT + '/0', outFields: ['*'], popupEnabled: false, definitionExpression: '1=0' });
     const view = new MapView({ container: 'map', map: new Map({ layers: [new TileLayer({url: BASEMAP}), routes, stops] }), center: [-97.3375,37.6872], zoom: 12, popupEnabled: false, ui: { components: ['attribution'] } });
@@ -110,14 +110,35 @@ if (typeof require !== 'function') {
         }, () => { $('near-status').textContent = 'Location unavailable or denied. Search by address or tap the map.'; }, {enableHighAccuracy:true,timeout:12000,maximumAge:30000});
     };
     refreshNearby = () => searchPosition ? nearbyAt(searchPosition,false) : gpsAction();
+    // Public REST geocoder: no SDK identity or Portal sign-in workflow.
+    const GEOCODER = 'https://gismaps.wichita.gov/ageweb/rest/services/Geocode/AGSComposite/GeocodeServer/findAddressCandidates';
+    let addressRevision = 0;
     $('search').onsubmit = async event => {
-        event.preventDefault(); showPage('explore'); $('near-status').textContent = 'Searching address…';
+        event.preventDefault();
+        const token = ++addressRevision;
+        showPage('explore');
+        $('near-status').textContent = 'Searching address…';
         try {
-            const results = await locator.addressToLocations('https://gismaps.wichita.gov/ageweb/rest/services/Locators/AGSComposite/GeocodeServer', {address:{SingleLine:loc($('address').value)},outSpatialReference:{wkid:4326},maxLocations:1});
-            if (!results.length) throw Error('No address match.');
-            if (!$('from').value) $('from').value = results[0].address;
-            nearbyAt(results[0].location);
-        } catch (error) { $('near-status').textContent = 'Address search unavailable. Tap a location on the map instead.'; }
+            const params = new URLSearchParams({
+                SingleLine: loc($('address').value),
+                outSR: '4326', maxLocations: '1', f: 'json'
+            });
+            const response = await fetch(GEOCODER + '?' + params, {
+                credentials: 'omit', cache: 'no-store', redirect: 'error'
+            });
+            if (!response.ok) throw Error('HTTP ' + response.status);
+            const data = await response.json();
+            if (data.error) throw Error(data.error.message || 'Locator unavailable');
+            const match = data.candidates?.[0];
+            if (!match || !Number.isFinite(match.location?.x) || !Number.isFinite(match.location?.y)) {
+                throw Error('No address match.');
+            }
+            if (token !== addressRevision) return;
+            if (!$('from').value) $('from').value = match.address;
+            await nearbyAt(new Point({longitude: match.location.x, latitude: match.location.y}));
+        } catch (error) {
+            if (token === addressRevision) $('near-status').textContent = 'Address search: ' + error.message + ' Tap the map or use GPS instead.';
+        }
     };
     Promise.all([view.when(), routes.load(), stops.load()]).then(async () => {
         stopView = await view.whenLayerView(stops);

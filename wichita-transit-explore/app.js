@@ -113,15 +113,47 @@ function showPage(page) {
         else button.removeAttribute('aria-current');
     });
     setCollapsed(false);
-    $('panel').scrollTop = 0;
+    $('content').scrollTop = 0;
 }
-function setCollapsed(value) {
-    $('panel').classList.toggle('collapsed', value);
-    $('content').hidden = value;
-    $('collapse').setAttribute('aria-expanded', String(!value));
-    $('collapse').setAttribute('aria-label', value ? 'Expand information panel' : 'Collapse information panel');
+// Three panel positions. Only the handle captures swipes; content scrolls normally.
+const panelStates = ['collapsed', 'half', 'expanded'];
+let panelState = 'half';
+function setPanelState(state) {
+    panelState = state;
+    $('panel').dataset.position = state;
+    const collapsed = state === 'collapsed';
+    $('content').hidden = collapsed;
+    $('map-status').hidden = collapsed;
+    $('collapse').setAttribute('aria-expanded', String(!collapsed));
+    $('collapse').setAttribute('aria-label', collapsed ? 'Expand information panel' : 'Collapse information panel');
+    $('panel-chevron').textContent = collapsed ? '⌃' : '⌄';
+    $('panel-label').textContent = collapsed ? 'Show transit information' : 'Hide transit information';
 }
-$('collapse').onclick = () => setCollapsed(!$('panel').classList.contains('collapsed'));
+function setCollapsed(value) { setPanelState(value ? 'collapsed' : 'half'); }
+const handle = $('collapse');
+let startY = null;
+let suppressClick = false;
+handle.addEventListener('pointerdown', event => {
+    startY = event.clientY;
+    suppressClick = false;
+    handle.setPointerCapture?.(event.pointerId);
+});
+handle.addEventListener('pointerup', event => {
+    if (startY === null) return;
+    const delta = event.clientY - startY;
+    startY = null;
+    if (Math.abs(delta) < 25) return;
+    suppressClick = true;
+    const index = panelStates.indexOf(panelState);
+    setPanelState(panelStates[Math.max(0, Math.min(2, index + (delta < 0 ? 1 : -1)))]);
+});
+handle.addEventListener('pointercancel', () => { startY = null; suppressClick = false; });
+handle.onclick = event => {
+    if (suppressClick && event.detail !== 0) { suppressClick = false; return; }
+    suppressClick = false;
+    setCollapsed(panelState !== 'collapsed');
+};
+setPanelState('half');
 document.querySelectorAll('[data-page]').forEach(b => b.onclick = () => showPage(b.dataset.page));
 $('plan-map').onclick = () => showPage('planner');
 setTimeout(() => { $('splash').hidden = true; }, 5000);

@@ -50,3 +50,22 @@ nav button { flex: 1; border: 0; display: grid; justify-items: center; font-size
 .stop-card #departures { padding: 10px 12px 14px; border-top: 1px solid var(--line); font-size: .85rem; overflow-wrap: anywhere; }
 .stop-card #stop-title { display: none; }
 .stop-card #source { display: inline-block; margin-top: 10px; }
+
+/* Mobile bottom sheet: keep the control visible and scroll only the contents. */
+#panel { display: flex; flex-direction: column; overflow: hidden; }
+#content { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 2px 12px; }
+#collapse { flex: 0 0 44px; min-height: 44px; align-items: center; gap: 8px; touch-action: none; user-select: none; }
+#collapse span { width: auto; height: auto; background: none; border-radius: 0; }
+#panel-chevron { font-size: 1.4rem; }
+#panel-label { font-size: .8rem; }
+#panel[data-position="collapsed"] { flex: 0 0 45px; padding-bottom: 0; }
+#panel[data-position="expanded"] { flex: 0 0 76%; }
+#map-status { flex: 0 0 auto; }
+@media (max-width: 849px) {
+    .map-area { min-height: 0; }
+    #panel[data-position="half"] { flex: 0 0 52%; }
+}
+@media (min-width: 850px) {
+    #panel[data-position="collapsed"] { flex: 0 0 180px; }
+    #panel[data-position="expanded"] { flex: 0 0 55%; }
+}
