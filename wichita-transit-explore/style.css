@@ -30,7 +30,7 @@ label { display: block; font-weight: 600; margin: 8px 0 4px; } #trip input { wid
 .primary { background: var(--accent); color: white; width: 100%; font-weight: 700; }
 .actions { margin: 8px 0; } a { color: var(--link); }
 .stop { width: 100%; text-align: left; margin: 5px 0; background: var(--soft); display: flex; justify-content: space-between; gap: 12px; }
-.stop[aria-pressed="true"] { outline: 2px solid var(--link); } .stop small { white-space: nowrap; color: var(--muted); }
+.stop[aria-expanded="true"] { outline: 2px solid var(--link); } .stop small { white-space: nowrap; color: var(--muted); }
 .departure { padding: 12px 0; border-bottom: 1px solid var(--line); } .departure p { margin: 4px 0; }
 nav { display: flex; border-top: 1px solid var(--line); padding: 4px 4px max(4px, env(safe-area-inset-bottom)); background: var(--bg); }
 nav button { flex: 1; border: 0; display: grid; justify-items: center; font-size: .8rem; } nav span { font-size: 1.5rem; } nav [aria-current] { color: var(--link); font-weight: 700; background: var(--soft); }
@@ -40,3 +40,13 @@ nav button { flex: 1; border: 0; display: grid; justify-items: center; font-size
 .sr, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .skip:focus { position: absolute; z-index: 200; background: var(--bg); padding: 12px; }
 @media(max-width: 420px) { .dates { grid-template-columns: 1fr; } }
 @media(min-width: 850px) { main { flex-direction: row; } .map-area { flex: 1 1 65%; } #panel { flex: 1 1 35%; border-radius: 0; border-left: 1px solid var(--line); } #panel.collapsed { flex: 0 0 180px; } }
+
+/* Nearby stop accordion */
+.stop-card { margin: 5px 0; border: 1px solid var(--line); border-radius: 9px; background: var(--soft); }
+.stop-card .stop { margin: 0; border: 0; align-items: center; }
+.stop-card .stop::after { content: '+'; font-size: 1rem; }
+.stop-card .stop[aria-expanded="true"]::after { content: '−'; }
+.stop-card .stop strong { flex: 1; }
+.stop-card #departures { padding: 10px 12px 14px; border-top: 1px solid var(--line); font-size: .85rem; overflow-wrap: anywhere; }
+.stop-card #stop-title { display: none; }
+.stop-card #source { display: inline-block; margin-top: 10px; }

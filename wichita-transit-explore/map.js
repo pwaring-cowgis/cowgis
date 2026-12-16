@@ -29,20 +29,38 @@ if (typeof require !== 'function') {
         const h = Math.sin((b.latitude-a.latitude)*rad/2)**2 + Math.cos(a.latitude*rad)*Math.cos(b.latitude*rad)*Math.sin((b.longitude-a.longitude)*rad/2)**2;
         return 3958.76 * 2 * Math.asin(Math.min(1, Math.sqrt(h)));
     };
-    function selectStop(item, zoom = true) {
-        selected = item.id;
+    // Expand one stop at a time; clicking it again closes its details.
+    function closeStop() {
+        ++departureRevision;
         highlight?.remove();
+        highlight = null;
+        selected = null;
+        $('departures').hidden = true;
+        $('near-list').after($('departures'));
+        document.querySelectorAll('.stop').forEach(button => {
+            button.setAttribute('aria-expanded', 'false');
+            button.removeAttribute('aria-controls');
+        });
+    }
+    function selectStop(item, zoom = true) {
+        const wasSelected = selected === item.id;
+        closeStop();
+        if (wasSelected) return;
+        const button = [...document.querySelectorAll('.stop')].find(b => b.dataset.id === item.id);
+        if (!button) return;
+        selected = item.id;
+        button.setAttribute('aria-expanded', 'true');
+        button.setAttribute('aria-controls', 'departures');
+        button.after($('departures'));
         if (stopView) highlight = stopView.highlight(item.oid);
         if (zoom) view.goTo({target:item.point, zoom:16}, {animate:false}).catch(() => {});
-        document.querySelectorAll('.stop').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === selected)));
         showDepartures(item);
     }
     async function nearbyAt(point, move = true) {
         const token = ++revision;
         searchPosition = point;
-        ++departureRevision;
-        highlight?.remove(); selected = null;
-        $('departures').hidden = true; $('near-list').replaceChildren();
+        closeStop();
+        $('near-list').replaceChildren();
         $('near-status').textContent = 'Finding stops within one mile…';
         try {
             // Query the service directly so the display filter does not affect discovery.
@@ -67,12 +85,17 @@ if (typeof require !== 'function') {
             if (move) view.goTo({target:point, zoom:15}, {animate:false}).catch(() => {});
             $('near-status').textContent = nearby.length ? 'Closest ' + nearby.length + ' stops · straight-line distance' : 'No stops found within one mile.';
             for (const item of nearby) {
-                const button = document.createElement('button'); button.className = 'stop'; button.dataset.id = item.id; button.setAttribute('aria-pressed','false');
+                const button = document.createElement('button'); button.className = 'stop'; button.dataset.id = item.id; button.setAttribute('aria-expanded','false');
                 const name = document.createElement('strong'); name.textContent = item.name;
                 const miles = document.createElement('small'); miles.textContent = item.miles.toFixed(2) + ' mi';
-                button.append(name,miles); button.onclick = () => selectStop(item); $('near-list').append(button);
+                const card = document.createElement('div');
+                card.className = 'stop-card';
+                button.append(name, miles);
+                button.onclick = () => selectStop(item);
+                card.append(button);
+                $('near-list').append(card);
             }
-            if (nearby.length) selectStop(nearby[0], false);
+
         } catch (error) {
             if (token === revision) $('near-status').textContent = 'Nearby transit query failed: ' + error.message;
         }
