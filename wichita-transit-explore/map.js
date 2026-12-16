@@ -1,0 +1,112 @@
+'use strict';
+// Wichita GIS map and nearby-stop discovery. No Google API calls.
+const TRANSIT = 'https://gismaps.wichita.gov/ageweb/rest/services/MISC/Transit/MapServer';
+const BASEMAP = 'https://gismaps.wichita.gov/ageweb2/rest/services/Basemaps/Non_Aerial_Basemap/MapServer';
+let currentPosition = null;
+let searchPosition = null;
+let refreshNearby = null;
+let gpsAction = null;
+$('gps').onclick = () => gpsAction ? gpsAction() : $('map-status').textContent = 'Map is not ready.';
+$('use-origin').onclick = () => {
+    if (currentPosition) $('from').value = currentPosition.latitude.toFixed(6) + ',' + currentPosition.longitude.toFixed(6);
+    else if (gpsAction) gpsAction(true);
+    else $('status').textContent = 'Location is not ready.';
+};
+$('refresh').onclick = () => refreshNearby ? refreshNearby() : $('near-status').textContent = 'Map is not ready.';
+$('search').onsubmit = e => { e.preventDefault(); $('near-status').textContent = 'Map is not ready.'; };
+if (typeof require !== 'function') {
+    $('map-status').textContent = 'Map library unavailable. Trip planning still works.';
+} else require([
+    'esri/Map', 'esri/views/MapView', 'esri/layers/TileLayer', 'esri/layers/FeatureLayer',
+    'esri/Graphic', 'esri/geometry/Point', 'esri/rest/locator'
+], (Map, MapView, TileLayer, FeatureLayer, Graphic, Point, locator) => {
+    const routes = new FeatureLayer({ url: TRANSIT + '/20', popupEnabled: false, visible: false });
+    const stops = new FeatureLayer({ url: TRANSIT + '/0', outFields: ['*'], popupEnabled: false, definitionExpression: '1=0' });
+    const view = new MapView({ container: 'map', map: new Map({ layers: [new TileLayer({url: BASEMAP}), routes, stops] }), center: [-97.3375,37.6872], zoom: 12, popupEnabled: false, ui: { components: ['attribution'] } });
+    let revision = 0, highlight, nearby = [], selected = null, stopView;
+    const distance = (a,b) => {
+        const rad = Math.PI / 180;
+        const h = Math.sin((b.latitude-a.latitude)*rad/2)**2 + Math.cos(a.latitude*rad)*Math.cos(b.latitude*rad)*Math.sin((b.longitude-a.longitude)*rad/2)**2;
+        return 3958.76 * 2 * Math.asin(Math.min(1, Math.sqrt(h)));
+    };
+    function selectStop(item, zoom = true) {
+        selected = item.id;
+        highlight?.remove();
+        if (stopView) highlight = stopView.highlight(item.oid);
+        if (zoom) view.goTo({target:item.point, zoom:16}, {animate:false}).catch(() => {});
+        document.querySelectorAll('.stop').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === selected)));
+        showDepartures(item);
+    }
+    async function nearbyAt(point, move = true) {
+        const token = ++revision;
+        searchPosition = point;
+        ++departureRevision;
+        highlight?.remove(); selected = null;
+        $('departures').hidden = true; $('near-list').replaceChildren();
+        $('near-status').textContent = 'Finding stops within one mile…';
+        try {
+            // Query the service directly so the display filter does not affect discovery.
+            const queryLayer = new FeatureLayer({url: TRANSIT + '/0'});
+            await queryLayer.load();
+            const query = { where: '1=1', geometry: point, distance: 1, units: 'miles', spatialRelationship: 'intersects', outFields: ['*'], returnGeometry: true, outSpatialReference: {wkid:4326} };
+            const result = await queryLayer.queryFeatures(query);
+            if (token !== revision) return;
+            nearby = result.features.filter(f => f.geometry && f.attributes.stop_id != null).map(f => ({
+                id: String(f.attributes.stop_id), name: f.attributes.stop_name || f.attributes.map_name || 'Stop ' + f.attributes.stop_id,
+                oid: f.attributes[queryLayer.objectIdField], point: f.geometry, miles: distance(point, f.geometry)
+            })).sort((a,b) => a.miles-b.miles).slice(0, 8);
+            stops.definitionExpression = nearby.length ? stops.objectIdField + ' IN (' + nearby.map(s => Number(s.oid)).join(',') + ')' : '1=0';
+            view.graphics.removeAll();
+            view.graphics.add(new Graphic({geometry: point, symbol: {type:'simple-marker', color:'#007eb5', size:13, outline:{color:'white',width:2}}}));
+            // Display routes intersecting the local search area, not the entire network.
+            const routeQueryLayer = new FeatureLayer({url: TRANSIT + '/20'});
+            const routeResult = await routeQueryLayer.queryObjectIds({where:'1=1', geometry:point, distance:1, units:'miles', spatialRelationship:'intersects'});
+            if (token !== revision) return;
+            routes.definitionExpression = routeResult.length ? routes.objectIdField + ' IN (' + routeResult.join(',') + ')' : '1=0';
+            routes.visible = true;
+            if (move) view.goTo({target:point, zoom:15}, {animate:false}).catch(() => {});
+            $('near-status').textContent = nearby.length ? 'Closest ' + nearby.length + ' stops · straight-line distance' : 'No stops found within one mile.';
+            for (const item of nearby) {
+                const button = document.createElement('button'); button.className = 'stop'; button.dataset.id = item.id; button.setAttribute('aria-pressed','false');
+                const name = document.createElement('strong'); name.textContent = item.name;
+                const miles = document.createElement('small'); miles.textContent = item.miles.toFixed(2) + ' mi';
+                button.append(name,miles); button.onclick = () => selectStop(item); $('near-list').append(button);
+            }
+            if (nearby.length) selectStop(nearby[0], false);
+        } catch (error) {
+            if (token === revision) $('near-status').textContent = 'Nearby transit query failed: ' + error.message;
+        }
+    }
+    gpsAction = (fillOrigin = false) => {
+        if (!navigator.geolocation) { $('near-status').textContent = 'Location is unavailable. Search by address instead.'; return; }
+        $('near-status').textContent = 'Requesting current location…';
+        navigator.geolocation.getCurrentPosition(position => {
+            currentPosition = position.coords;
+            if (fillOrigin || !$('from').value) $('from').value = position.coords.latitude.toFixed(6) + ',' + position.coords.longitude.toFixed(6);
+            nearbyAt(new Point({longitude:position.coords.longitude,latitude:position.coords.latitude}));
+        }, () => { $('near-status').textContent = 'Location unavailable or denied. Search by address or tap the map.'; }, {enableHighAccuracy:true,timeout:12000,maximumAge:30000});
+    };
+    refreshNearby = () => searchPosition ? nearbyAt(searchPosition,false) : gpsAction();
+    $('search').onsubmit = async event => {
+        event.preventDefault(); showPage('explore'); $('near-status').textContent = 'Searching address…';
+        try {
+            const results = await locator.addressToLocations('https://gismaps.wichita.gov/ageweb/rest/services/Locators/AGSComposite/GeocodeServer', {address:{SingleLine:loc($('address').value)},outSpatialReference:{wkid:4326},maxLocations:1});
+            if (!results.length) throw Error('No address match.');
+            if (!$('from').value) $('from').value = results[0].address;
+            nearbyAt(results[0].location);
+        } catch (error) { $('near-status').textContent = 'Address search unavailable. Tap a location on the map instead.'; }
+    };
+    Promise.all([view.when(), routes.load(), stops.load()]).then(async () => {
+        stopView = await view.whenLayerView(stops);
+        $('map-status').textContent = 'Tap the map or use your location to find nearby stops.';
+        view.on('click', async event => {
+            const hit = await view.hitTest(event,{include:stops});
+            const graphic = hit.results.find(r => r.graphic?.layer === stops)?.graphic;
+            showPage('explore');
+            const item = graphic && nearby.find(s => s.id === String(graphic.attributes.stop_id));
+            if (item) selectStop(item);
+            else nearbyAt(new Point({longitude:event.mapPoint.longitude,latitude:event.mapPoint.latitude}));
+        });
+        gpsAction();
+    }).catch(error => { $('map-status').textContent = 'Map unavailable: ' + error.message; });
+}, () => { $('map-status').textContent = 'Map library unavailable. Trip planning still works.'; });

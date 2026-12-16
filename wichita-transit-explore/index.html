@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#005277">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Wichita Transit</title>
+    <link rel="icon" href="wichita-favicon.ico">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="https://js.arcgis.com/4.33/esri/themes/light/main.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+    <script src="https://js.arcgis.com/4.33/" defer></script>
+    <script src="map.js" defer></script>
+<link rel="apple-touch-startup-image" href="startup-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="startup-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="startup-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="startup-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="startup-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="startup-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="startup-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="startup-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="startup-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="startup-1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="startup-1080x2340.png" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+</head>
+<body>
+    <div id="splash" aria-hidden="true"><img src="CoW_Transit.jpg" alt=""><span class="spinner"></span></div>
+    <a class="skip" href="#panel">Skip map to transit information</a>
+    <main>
+        <section class="map-area" aria-label="Transit map">
+            <div id="map"></div>
+            <div class="map-tools">
+                <button id="gps" aria-label="Use current location" title="Use current location">◎</button>
+                <button id="plan-map" aria-label="Plan a trip" title="Plan a trip">↱</button>
+            </div>
+            <form id="search" class="search">
+                <label class="sr" for="address">Find nearby stops by address</label>
+                <input id="address" placeholder="Find stops near an address" required>
+                <button>Find</button>
+            </form>
+        </section>
+        <section id="panel" tabindex="-1" aria-label="Transit information">
+            <button id="collapse" aria-expanded="true" aria-controls="content" aria-label="Collapse information panel"><span></span></button>
+            <p id="map-status" role="status">Loading Wichita map…</p>
+            <div id="content">
+                <section id="explore">
+                    <div class="heading"><h1>Nearby stops</h1><button id="refresh">Refresh</button></div>
+                    <p id="near-status" role="status">Use your location or search for an address.</p>
+                    <div id="near-list"></div>
+                    <section id="departures" hidden>
+                        <h2 id="stop-title"></h2><p id="departure-status" role="status"></p><div id="departure-list"></div>
+                        <a id="source" target="_blank" rel="noopener">Open Wichita Transit departures ↗</a>
+                    </section>
+                </section>
+                <section id="planner" hidden>
+                    <h1>Plan your trip</h1>
+                    <form id="trip">
+                        <label for="from">From</label><input id="from" required placeholder="Address or business name">
+                        <div class="actions"><button type="button" id="use-origin">Use current location</button><button type="button" id="swap">Swap ↕</button></div>
+                        <label for="to">To</label><input id="to" required placeholder="Address or business name">
+                        <div class="dates"><div><label for="date">Departure date</label><input type="date" id="date" required></div><div><label for="time">Departure time</label><input type="time" id="time" required></div></div>
+                        <button class="primary">Plan My Trip ↗</button>
+                        <p class="hint">Opens Google Maps for transit directions.</p>
+                        <div class="actions"><button type="button" id="copy">Copy Trip Link</button><button type="button" id="clear">Clear</button></div>
+                        <p id="status" role="status"></p>
+                    </form>
+                </section>
+                <section id="settings" hidden><h1>Settings</h1><label for="theme">Appearance</label><select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select><p><a href="mailto:gisadmins@wichita.gov">Send feedback</a></p></section>
+            </div>
+        </section>
+    </main>
+    <nav aria-label="Main navigation"><button data-page="explore" aria-current="page"><span aria-hidden="true">⌖</span>Explore</button><button data-page="planner"><span aria-hidden="true">↱</span>Plan Trip</button><button data-page="settings"><span aria-hidden="true">⚙</span>Settings</button></nav>
+</body>
+</html>
