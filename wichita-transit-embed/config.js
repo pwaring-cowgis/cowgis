@@ -1,2 +1,2 @@
 // Replace with a website-restricted Maps Embed API key.
-window.TRANSIT_CONFIG = { embedKey: 'AIzaSyDyFAw7OueBNRh1e0K7kATsH7KoTJFeDG8' };
+window.TRANSIT_CONFIG = { embedKey: 'AIzaSyB5Ccsf9Uj4wJsHiO7NmOMaXQiUbnlK45M' };
