@@ -16,15 +16,16 @@
       <label for="from">From</label><button type="button" class="location" id="from">Choose starting location</button>
       <button type="button" id="swap">Swap locations ↕</button>
       <label for="to">To</label><button type="button" class="location" id="to">Choose destination</button>
-      <div class="dates"><div><label for="date">Departure date</label><input type="date" id="date" required></div><div><label for="time">Departure time</label><input type="time" id="time" required></div></div>
-      <button class="primary" type="submit">Plan My Trip</button><p class="hint">The embedded map uses Google’s default departure time. Open Google Maps for the selected date and time.</p><p id="status" role="status"></p>
+      <button class="primary" type="submit">Plan My Trip</button>
+      <p class="hint">The embedded map shows Google’s default departure time.</p>
+      <button type="button" id="open-google">Open directions in Google Maps ↗</button>
+      <p class="hint">Select your departure date and time in Google Maps.</p><p id="status" role="status"></p>
     </form></section>
-    <section id="guide" class="page" hidden><h1>Trip Guide</h1><p id="summary">Choose your starting point and destination to plan a trip.</p><p>Detailed route instructions are available in Google Maps.</p><button id="open-google" class="primary">Open scheduled trip in Google Maps ↗</button></section>
     <section id="tickets" class="page" hidden><h1>Tickets</h1><p>Ticket purchasing is coming soon.</p><a id="ticket-link" hidden target="_blank" rel="noopener">Purchase tickets ↗</a></section>
     <section id="saved" class="page" hidden><h1>Saved places</h1><p class="hint">Saved on this device and browser only.</p><div id="saved-list"></div><button id="clear-recent">Clear recent places</button><button id="clear-saved">Clear saved places</button><label for="theme">Appearance</label><select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></section>
   </section>
 </main>
-<nav aria-label="Main navigation"><button data-tab="plan" aria-current="page">Plan Trip</button><button data-tab="guide">Trip Guide</button><button data-tab="tickets">Tickets</button><button data-tab="saved">Saved</button></nav>
+<nav aria-label="Main navigation"><button data-tab="plan" aria-current="page">Plan Trip</button><button data-tab="tickets">Tickets</button><button data-tab="saved">Saved</button></nav>
 <dialog id="search"><div class="dialog-content"><div class="heading"><h2 id="search-title">Choose location</h2><button type="button" id="close-search">Close</button></div><label for="query">Address or business name</label><input id="query" autocomplete="off" placeholder="Enter an address or business"><p id="suggest-status" role="status"></p><div id="suggestions"></div><button id="use-text">Use entered location</button><button id="gps">Use my location</button><button id="choose-map">Choose on City map</button><h3>Saved and recent places</h3><div id="quick"></div></div></dialog>
 <dialog id="picker"><div class="picker-content"><div class="heading"><h2>Choose on map</h2><button id="close-picker">Cancel</button></div><p>Tap the map to select a location.</p><div id="city-map"></div><p id="picker-status" role="status">Loading City map…</p><button id="confirm-map" class="primary" disabled>Use selected location</button></div></dialog>
 </body></html>

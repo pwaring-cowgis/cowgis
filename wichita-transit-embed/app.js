@@ -8,24 +8,15 @@ try { store = {...defaults, ...JSON.parse(localStorage.getItem('wichita-transit-
 function persist() { try { localStorage.setItem('wichita-transit-places', JSON.stringify(store)); } catch { $('status').textContent = 'Unable to save on this device.'; } }
 let activeField = 'from';
 let origin = ''; let destination = ''; let pickerView; let selectedPoint; let timer; let requestId = 0;
-const wichita = new Intl.DateTimeFormat('en-CA', {timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
-function parts(date) { return Object.fromEntries(wichita.formatToParts(date).map(p => [p.type,p.value])); }
-const now = parts(new Date()); $('date').value = `${now.year}-${now.month}-${now.day}`; $('time').value = `${now.hour}:${now.minute}`;
-function timestamp() {
-    const local = $('date').value + 'T' + $('time').value;
-    const utc = Date.parse(local + 'Z');
-    for (const offset of [5, 6]) {
-        const instant = utc + offset * 3600000; const p = parts(new Date(instant));
-        if (`${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}` === local) return Math.floor(instant / 1000);
-    }
-    throw new Error('Select a valid Wichita departure date and time.');
-}
 function locationValue(value) { const v = value.trim(); return /^-?\d+(\.\d+)?,\s*-?\d+(\.\d+)?$/.test(v) || /wichita|,\s*[A-Z]{2}\b/i.test(v) ? v : `${v}, Wichita, KS`; }
-function valid() { if (!origin || !destination) { $('status').textContent = 'Choose a starting location and destination.'; selectTab('plan'); return false; } return $('trip').reportValidity(); }
-function directionsLink() { return `https://www.google.com/maps/dir/${encodeURIComponent(locationValue(origin))}/${encodeURIComponent(locationValue(destination))}/data=!4m6!4m5!2m3!6e0!7e2!8j${timestamp()}!3e3?travelmode=transit`; }
+function valid() { if (!origin || !destination) { $('status').textContent = 'Choose a starting location and destination.'; selectTab('plan'); return false; } return true; }
+function directionsLink() {
+    const params = new URLSearchParams({api:'1', origin:locationValue(origin), destination:locationValue(destination), travelmode:'transit'});
+    return `https://www.google.com/maps/dir/?${params}`;
+}
 function selectTab(id) { document.querySelectorAll('.page').forEach(el => { el.hidden = el.id !== id; }); document.querySelectorAll('[data-tab]').forEach(el => { if (el.dataset.tab === id) el.setAttribute('aria-current','page'); else el.removeAttribute('aria-current'); }); $('panel').scrollTop = 0; }
 document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => selectTab(b.dataset.tab)));
-function updateLocations() { $('from').textContent = origin || 'Choose starting location'; $('to').textContent = destination || 'Choose destination'; $('summary').textContent = origin && destination ? `${origin} → ${destination} · ${$('date').value} ${$('time').value} (Wichita time)` : 'Choose your starting point and destination to plan a trip.'; }
+function updateLocations() { $('from').textContent = origin || 'Choose starting location'; $('to').textContent = destination || 'Choose destination'; }
 function addRecent(value) { store.recent = [value,...store.recent.filter(x => x !== value)].slice(0,10); persist(); }
 function choose(value) { value = value.trim(); if (!value) return; if (activeField === 'from') origin = value; else destination = value; addRecent(value); updateLocations(); $('search').close(); }
 function button(text, handler) { const b = document.createElement('button'); b.type='button'; b.textContent=text; b.onclick=handler; return b; }
@@ -105,7 +96,6 @@ $('query').addEventListener('input', () => {
 });
 $('gps').onclick=()=>{ if(!navigator.geolocation){$('suggest-status').textContent='Location unavailable.';return;} $('suggest-status').textContent='Requesting location…'; navigator.geolocation.getCurrentPosition(p=>choose(`${p.coords.latitude.toFixed(6)},${p.coords.longitude.toFixed(6)}`),()=>{$('suggest-status').textContent='Location denied or unavailable.';},{timeout:12000}); };
 $('swap').onclick=()=>{[origin,destination]=[destination,origin];updateLocations();};
-$('date').onchange=updateLocations; $('time').onchange=updateLocations;
 function showMap(mode, parameters) { const key=(config.embedKey || '').trim(); if(!key || key==='YOUR_MAPS_EMBED_API_KEY') { $('map').hidden=true; $('map-message').hidden=false; $('map-message').textContent='Add your existing Maps Embed API key in config.js to display the map.'; return false; } $('map').src=`https://www.google.com/maps/embed/v1/${mode}?${new URLSearchParams({key,...parameters})}`; $('map').hidden=false; $('map-message').hidden=true; return true; }
 showMap('view',{center:'37.69285,-97.33901',zoom:'12'});
 $('trip').onsubmit=e=>{e.preventDefault();if(!valid())return;showMap('directions',{origin:locationValue(origin),destination:locationValue(destination),mode:'transit'}); addRecent(origin);addRecent(destination);updateLocations();$('status').textContent='Map requested. Google controls the embedded departure time.';};
