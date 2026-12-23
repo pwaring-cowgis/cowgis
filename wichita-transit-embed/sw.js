@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'wichita-transit-embed-v2';
+const CACHE = 'wichita-transit-embed-v3';
 const SHELL = ['./','./index.html','./style.css','./app.js','./CoW_Transit.jpg','./manifest.webmanifest','./icon-192.png','./icon-512.png','./wichita-favicon.ico'];
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('wichita-transit-embed-') && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim())));

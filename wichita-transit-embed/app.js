@@ -37,16 +37,71 @@ function renderQuick() {
 function openSearch(field) { activeField=field; $('search-title').textContent = field === 'from' ? 'Starting location' : 'Destination'; $('query').value=''; $('suggestions').replaceChildren(); $('suggest-status').textContent=''; renderQuick(); $('search').showModal(); $('query').focus(); }
 $('from').onclick=()=>openSearch('from'); $('to').onclick=()=>openSearch('to'); $('close-search').onclick=()=>$('search').close();
 $('use-text').onclick=()=>choose($('query').value);
+// Match the external Wichita Maps viewer: suggest road names from Aerial Labels.
+const roads = 'https://gismaps.wichita.gov/ageweb2/rest/services/Basemaps/Aerial_Labels/MapServer/2';
+let roadFieldPromise;
+async function jsonRequest(url, params) {
+    const response = await fetch(`${url}?${new URLSearchParams(params)}`, {credentials: 'omit'});
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    if (data.error) throw new Error(data.error.message || 'Service error');
+    return data;
+}
+async function roadField() {
+    if (!roadFieldPromise) roadFieldPromise = jsonRequest(roads, {f:'json'}).then(data => {
+        const fields = (data.fields || []).filter(field => /string/i.test(field.type || ''));
+        const norm = v => String(v || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+        const preferred = ['rd','fullname','fullstreet','roadname','streetname','stname','street','road','name','label'];
+        let field;
+        for (const name of preferred) { field = fields.find(f => norm(f.name) === name || norm(f.alias) === name); if (field) break; }
+        field ||= fields.find(f => /street|road|name/i.test(`${f.name} ${f.alias}`));
+        if (!field || !/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(field.name)) throw new Error('No road name field found');
+        return field.name;
+    }).catch(error => { roadFieldPromise = null; throw error; });
+    return roadFieldPromise;
+}
+async function roadSuggestions(input) {
+    const tokens = input.replace(/,.*$/, '').trim().replace(/\s+/g, ' ').split(' ').filter(Boolean);
+    let house = '', direction = '';
+    if (/^\d+[a-z]?$/i.test(tokens[0] || '')) house = tokens.shift();
+    if (/^(n|s|e|w|ne|nw|se|sw)$/i.test(tokens[0] || '')) direction = tokens.shift().toUpperCase();
+    const prefix = tokens.join(' ').trim();
+    if (!prefix) return [];
+    const field = await roadField();
+    const escape = value => value.replace(/'/g, "''");
+    const patterns = new Set([prefix.toUpperCase() + '%']);
+    for (const dir of (direction ? [direction] : ['N','S','E','W','NE','NW','SE','SW'])) patterns.add(dir + ' ' + prefix.toUpperCase() + '%');
+    const where = [...patterns].map(pattern => `${field} LIKE '${escape(pattern)}'`).join(' OR ');
+    const data = await jsonRequest(`${roads}/query`, {f:'json',where,outFields:field,returnGeometry:'false',resultRecordCount:'500'});
+    const result = [], seen = new Set();
+    for (const feature of data.features || []) {
+        let road = String(feature.attributes?.[field] || '').trim().replace(/\s+/g, ' ');
+        if (!road) continue;
+        if (!road.replace(/^(N|S|E|W|NE|NW|SE|SW)\s+/i, '').toLowerCase().startsWith(prefix.toLowerCase())) continue;
+        if (direction && !new RegExp(`^${direction}\\b`, 'i').test(road)) road = `${direction} ${road}`;
+        const label = `${house ? house + ' ' : ''}${road.toUpperCase()}, WICHITA`;
+        if (!seen.has(label)) {seen.add(label);result.push(label);}
+        if (result.length >= 10) break;
+    }
+    return result;
+}
 $('query').addEventListener('input', () => {
-    clearTimeout(timer); const query=$('query').value.trim(); const id=++requestId; $('suggestions').replaceChildren();
-    if (query.length < 3) { $('suggest-status').textContent='Enter at least 3 characters for address suggestions.'; return; }
-    timer=setTimeout(async()=>{ try {
-        const params=new URLSearchParams({text:query, f:'json',maxSuggestions:'6'});
-        const response=await fetch(`${locator}/suggest?${params}`,{credentials:'omit',redirect:'error'}); if (!response.ok) throw Error('Locator unavailable');
-        const data=await response.json(); if(data.error) throw Error(data.error.message); if(id!==requestId)return;
-        const suggestions=data.suggestions || []; $('suggest-status').textContent=suggestions.length ? 'Address suggestions' : 'No suggestions. You can use the entered location.';
-        for(const item of suggestions) $('suggestions').append(button(item.text,()=>choose(item.text)));
-    } catch { if(id===requestId) $('suggest-status').textContent='Address suggestions unavailable. Use the entered location or choose on the map.'; } }, 350);
+    clearTimeout(timer);
+    const query = $('query').value.trim();
+    const id = ++requestId;
+    $('suggestions').replaceChildren();
+    if (query.length < 3) { $('suggest-status').textContent = 'Enter at least 3 characters for street suggestions.'; return; }
+    timer = setTimeout(async () => {
+        try {
+            const suggestions = await roadSuggestions(query);
+            if (id !== requestId) return;
+            $('suggest-status').textContent = suggestions.length ? 'Street suggestions — check the address before selecting.' : 'No street suggestions. You can use the entered location.';
+            for (const text of suggestions) $('suggestions').append(button(text, () => choose(text)));
+        } catch (error) {
+            if (id === requestId) $('suggest-status').textContent = 'Street suggestions unavailable. Use the entered location or choose on the map.';
+            console.warn('Street suggestions unavailable', error);
+        }
+    }, 350);
 });
 $('gps').onclick=()=>{ if(!navigator.geolocation){$('suggest-status').textContent='Location unavailable.';return;} $('suggest-status').textContent='Requesting location…'; navigator.geolocation.getCurrentPosition(p=>choose(`${p.coords.latitude.toFixed(6)},${p.coords.longitude.toFixed(6)}`),()=>{$('suggest-status').textContent='Location denied or unavailable.';},{timeout:12000}); };
 $('swap').onclick=()=>{[origin,destination]=[destination,origin];updateLocations();};
