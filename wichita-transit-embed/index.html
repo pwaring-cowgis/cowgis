@@ -1,60 +1,30 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#172a34">
-    <title>Wichita Transit</title>
-    <link rel="icon" href="wichita-favicon.ico">
-    <link rel="apple-touch-icon" href="icon-192.png">
-    <link rel="apple-touch-startup-image" href="startup-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
-    <link rel="apple-touch-startup-image" href="startup-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-    <link rel="apple-touch-startup-image" href="startup-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-    <link rel="apple-touch-startup-image" href="startup-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-    <link rel="apple-touch-startup-image" href="startup-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-    <link rel="apple-touch-startup-image" href="startup-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
-    <link rel="apple-touch-startup-image" href="startup-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-    <link rel="apple-touch-startup-image" href="startup-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-    <link rel="apple-touch-startup-image" href="startup-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-    <link rel="apple-touch-startup-image" href="startup-1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-    <link rel="apple-touch-startup-image" href="startup-1080x2340.png" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-    <link rel="manifest" href="manifest.webmanifest">
-    <link rel="stylesheet" href="style.css">
-    <script src="config.js" defer></script>
-    <script src="app.js" defer></script>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#005277"><meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Wichita Transit</title><link rel="icon" href="wichita-favicon.ico"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="https://js.arcgis.com/4.33/esri/themes/light/main.css"><link rel="stylesheet" href="style.css">
+  <script src="config.js" defer></script><script src="https://js.arcgis.com/4.33/" defer></script><script src="app.js" defer></script>
 </head>
 <body>
-    <div id="startup" role="status">
-        <img src="CoW_Transit.jpg" alt="Wichita Transit">
-        <span class="spinner" aria-hidden="true"></span>
-        <span class="sr-only">Loading Wichita Transit</span>
-    </div>
-    <main id="main" inert>
-        <section class="map" aria-label="Trip map">
-            <iframe id="map" title="Google Maps transit directions" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe>
-            <p id="mapMessage" role="status">Loading map...</p>
-        </section>
-        <section class="planner" aria-labelledby="heading">
-            <h1 id="heading">Plan your trip</h1>
-            <form id="trip">
-                <label for="from">From</label>
-                <div class="row"><input id="from" required placeholder="Address or business name"><button type="button" id="gps">Use GPS</button></div>
-                <button type="button" id="swap" class="swap">Swap locations</button>
-                <label for="to">To</label>
-                <input id="to" required placeholder="Address or business name">
-                <div class="dates">
-                    <div><label for="date">Departure date</label><input id="date" type="date" required></div>
-                    <div><label for="time">Departure time</label><input id="time" type="time" required></div>
-                </div>
-                <p class="note">Embedded directions use Google's default departure time. For your selected date and time, open Google Maps.</p>
-                <button class="primary" type="submit">Plan My Trip</button>
-                <button type="button" id="external">Open scheduled trip in Google Maps &#8599;</button>
-                <button type="button" id="clear">Clear locations</button>
-                <p id="status" role="status"></p>
-            </form>
-        </section>
-    </main>
-    <noscript>JavaScript is required to plan a trip.</noscript>
-    <script>setTimeout(() => { document.getElementById('startup').hidden = true; document.getElementById('main').removeAttribute('inert'); }, 5000);</script>
-</body>
-</html>
+<div id="splash" role="status"><img src="CoW_Transit.jpg" alt="Wichita Transit"><span class="spinner"></span><span class="sr">Loading Wichita Transit</span></div>
+<main>
+  <section class="map-area" aria-label="Transit map"><iframe id="map" title="Google Maps transit directions" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe><p id="map-message" role="status">Loading map…</p></section>
+  <section class="panel" id="panel">
+    <section id="plan" class="page"><h1>Plan your trip</h1><form id="trip">
+      <label for="from">From</label><button type="button" class="location" id="from">Choose starting location</button>
+      <button type="button" id="swap">Swap locations ↕</button>
+      <label for="to">To</label><button type="button" class="location" id="to">Choose destination</button>
+      <div class="dates"><div><label for="date">Departure date</label><input type="date" id="date" required></div><div><label for="time">Departure time</label><input type="time" id="time" required></div></div>
+      <button class="primary" type="submit">Plan My Trip</button><p class="hint">The embedded map uses Google’s default departure time. Open Google Maps for the selected date and time.</p><p id="status" role="status"></p>
+    </form></section>
+    <section id="guide" class="page" hidden><h1>Trip Guide</h1><p id="summary">Choose your starting point and destination to plan a trip.</p><p>Detailed route instructions are available in Google Maps.</p><button id="open-google" class="primary">Open scheduled trip in Google Maps ↗</button></section>
+    <section id="tickets" class="page" hidden><h1>Tickets</h1><p>Ticket purchasing is coming soon.</p><a id="ticket-link" hidden target="_blank" rel="noopener">Purchase tickets ↗</a></section>
+    <section id="saved" class="page" hidden><h1>Saved places</h1><p class="hint">Saved on this device and browser only.</p><div id="saved-list"></div><button id="clear-recent">Clear recent places</button><button id="clear-saved">Clear saved places</button><label for="theme">Appearance</label><select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></section>
+  </section>
+</main>
+<nav aria-label="Main navigation"><button data-tab="plan" aria-current="page">Plan Trip</button><button data-tab="guide">Trip Guide</button><button data-tab="tickets">Tickets</button><button data-tab="saved">Saved</button></nav>
+<dialog id="search"><div class="dialog-content"><div class="heading"><h2 id="search-title">Choose location</h2><button type="button" id="close-search">Close</button></div><label for="query">Address or business name</label><input id="query" autocomplete="off" placeholder="Enter an address or business"><p id="suggest-status" role="status"></p><div id="suggestions"></div><button id="use-text">Use entered location</button><button id="gps">Use my location</button><button id="choose-map">Choose on City map</button><h3>Saved and recent places</h3><div id="quick"></div></div></dialog>
+<dialog id="picker"><div class="picker-content"><div class="heading"><h2>Choose on map</h2><button id="close-picker">Cancel</button></div><p>Tap the map to select a location.</p><div id="city-map"></div><p id="picker-status" role="status">Loading City map…</p><button id="confirm-map" class="primary" disabled>Use selected location</button></div></dialog>
+</body></html>
