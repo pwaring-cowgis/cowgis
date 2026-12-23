@@ -20,12 +20,50 @@ function updateLocations() { $('from').textContent = origin || 'Choose starting 
 function addRecent(value) { store.recent = [value,...store.recent.filter(x => x !== value)].slice(0,10); persist(); }
 function choose(value) { value = value.trim(); if (!value) return; if (activeField === 'from') origin = value; else destination = value; addRecent(value); updateLocations(); $('search').close(); }
 function button(text, handler) { const b = document.createElement('button'); b.type='button'; b.textContent=text; b.onclick=handler; return b; }
+function searchRow(icon, title, detail, action) {
+    const row = document.createElement('button');
+    row.type = 'button';
+    row.className = 'search-row';
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('aria-hidden', 'true');
+    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    use.setAttribute('href', `#icon-${icon}`);
+    svg.append(use);
+    const labels = document.createElement('span');
+    labels.className = 'row-label';
+    const name = document.createElement('strong');
+    name.textContent = title;
+    labels.append(name);
+    if (detail) { const sub = document.createElement('small'); sub.textContent = detail; labels.append(sub); }
+    const chevron = document.createElement('span');
+    chevron.className = 'chevron'; chevron.setAttribute('aria-hidden', 'true'); chevron.textContent = '›';
+    row.append(svg, labels, chevron); row.onclick = action;
+    return row;
+}
+function editQuickPlace(key) {
+    const value = prompt(`Enter your ${key} address:`, store[key] || '');
+    if (value && value.trim()) { store[key] = value.trim(); persist(); renderQuick(); renderSaved(); }
+}
 function renderQuick() {
     const box = $('quick'); box.replaceChildren();
-    for (const [label,value] of [['Home',store.home],['Work',store.work],...store.favorites.map(v=>['Favorite',v]),...store.recent.map(v=>['Recent',v])]) if (value) box.append(button(`${label}: ${value}`,()=>choose(value)));
-    if (!box.childElementCount) box.textContent = 'No saved or recent places yet.';
+    box.append(searchRow('home', 'Home', store.home || 'Set home address', () => store.home ? choose(store.home) : editQuickPlace('home')));
+    box.append(searchRow('work', 'Work', store.work || 'Set work address', () => store.work ? choose(store.work) : editQuickPlace('work')));
+    box.append(searchRow('star', 'Favorites', store.favorites.length ? `${store.favorites.length} saved` : 'Manage saved places', () => {
+        $('search').close(); selectTab('saved'); renderSaved();
+    }));
+    if (store.favorites.length) for (const value of store.favorites) box.append(searchRow('star', value, 'Favorite', () => choose(value)));
+    if (store.recent.length) {
+        const heading = document.createElement('h3'); heading.textContent = 'Recent locations'; heading.className = 'recent-heading'; box.append(heading);
+        for (const value of store.recent) box.append(searchRow('history', value, '', () => choose(value)));
+    }
 }
-function openSearch(field) { activeField=field; $('search-title').textContent = field === 'from' ? 'Starting location' : 'Destination'; $('query').value=''; $('suggestions').replaceChildren(); $('suggest-status').textContent=''; renderQuick(); $('search').showModal(); $('query').focus(); }
+function openSearch(field) {
+    activeField = field;
+    $('search-title').textContent = field === 'from' ? 'Search for a starting location' : 'Search for a destination';
+    $('query').placeholder = field === 'from' ? 'Search for a starting location' : 'Search for a destination';
+    $('query').value = ''; $('suggestions').replaceChildren(); $('suggest-status').textContent = '';
+    $('use-text').hidden = true; renderQuick(); $('search').showModal(); $('query').focus();
+}
 $('from').onclick=()=>openSearch('from'); $('to').onclick=()=>openSearch('to'); $('close-search').onclick=()=>$('search').close();
 $('use-text').onclick=()=>choose($('query').value);
 // Match the external Wichita Maps viewer: suggest road names from Aerial Labels.
@@ -79,6 +117,7 @@ async function roadSuggestions(input) {
 $('query').addEventListener('input', () => {
     clearTimeout(timer);
     const query = $('query').value.trim();
+    $('use-text').hidden = !query;
     const id = ++requestId;
     $('suggestions').replaceChildren();
     if (query.length < 3) { $('suggest-status').textContent = 'Enter at least 3 characters for street suggestions.'; return; }
