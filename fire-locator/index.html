@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#133f3c">
+    <meta name="description" content="Find a fire station near a Wichita address with City of Wichita GIS.">
+    <title>Fire Station Locator — Wichita</title>
+    <link rel="icon" href="assets/wichita-favicon.ico">
+    <script src="theme.js?v=3"></script>
+    <link rel="stylesheet" href="vendor/leaflet.css">
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+
+<body><a href="#address" class="skip">Skip to address search</a>
+    <main>
+        <section class="map-panel" aria-label="Fire station map">
+    <header class="compact-header">
+        <form id="searchForm" autocomplete="off"><label for="address">Search a Wichita-area address</label>
+            <div class="search-row">
+                <div class="input-wrap"><input id="address" role="combobox" aria-autocomplete="list"
+                        aria-controls="suggestions" aria-expanded="false" placeholder="e.g. 455 N Main St"
+                        spellcheck="false">
+                    <div id="suggestions" role="listbox" hidden></div>
+                </div><button class="primary" id="searchButton">Find station <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="search-actions"><button id="reset"
+                    type="button">Reset search</button></div>
+        </form>
+        <div class="header-right"><span class="emergency">Emergencies: <a href="tel:911">911</a></span><a class="feedback-link" href="mailto:gisadmins@wichita.gov?subject=Fire%20Station%20Locator%20Feedback">Feedback</a></div>
+    </header>
+    <div id="status" role="status" aria-live="polite">Connecting to Wichita GIS…</div>
+            <div class="map-viewport">
+            <div id="map"></div>
+            <div class="map-tools"><button id="showAll">↗ Show all stations</button><span id="mapLabel">Wichita city stations</span></div>
+            <div class="legend"><span class="dot city"></span>City station <span class="dot origin"></span>Search location</div>
+            </div>
+        </section>
+        <aside aria-label="Fire station list">
+            <div class="list-head">
+                <div><span class="eyebrow" id="listMode">EXPLORE THE AREA</span>
+                    <h2>Fire stations <span id="count">—</span></h2>
+                </div><button id="refresh" title="Refresh station data" aria-label="Refresh station data">↻</button>
+            </div>
+            <p id="sortNote" class="sort-note">Ordered by station number.</p>
+            <div id="stationList" aria-busy="true"></div>
+            <footer><a href="https://gismaps.wichita.gov/ageweb/rest/services/Fire/Fire_Service/MapServer/0"
+                    target="_blank" rel="noopener">Station data: Wichita GIS ↗</a><span
+                    id="updated"></span><small>Distance is straight-line, not driving distance or response time. Nearest
+                    does not determine the responding station.</small></footer>
+        </aside>
+    </main>
+    <script src="vendor/leaflet.js"></script>
+    <script src="app.js?v=3"></script>
+</body>
+
+</html>
