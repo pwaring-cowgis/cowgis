@@ -1,0 +1,143 @@
+{
+  "ARCHIVE": {
+    "title": "User-supplied history.zip",
+    "note": "32 historical GIS points; last snapshot year 2000; projection processing metadata dated 2008-07-18. Original retained in original/history.zip.",
+    "accessed_or_recorded": "2026-10-22"
+  },
+  "CITY": {
+    "title": "City of Wichita fire station locator",
+    "url": "https://www.wichita.gov/509/Fire-Station-Locator",
+    "note": "Current address roster; not a live occupancy or apparatus-status feed.",
+    "accessed_or_recorded": "2026-10-22"
+  },
+  "GIS": {
+    "title": "City Facilities GIS layer",
+    "url": "https://gismaps.wichita.gov/ageweb/rest/services/MISC/Government/MapServer/0",
+    "note": "Coordinates requested in EPSG:3420. Published city facilities point locations; not a survey. New points use FIRE # records only.",
+    "accessed_or_recorded": "2026-10-22"
+  },
+  "ROSTER": {
+    "title": "Wichita Fire Department historical roster",
+    "url": "https://fire.fandom.com/wiki/Wichita_Fire_Department",
+    "note": "Secondary historical source for retirement years. Earlier start dates differ from archive for some sites; original pre-2000 dates retained.",
+    "accessed_or_recorded": "2026-10-22"
+  },
+  "SWNA": {
+    "title": "Southwest Neighborhood Association station descriptions",
+    "url": "https://www.southwichita.com/wichita-fire-department.html",
+    "note": "Corroborates 2003 relocation of Stations 4 and 12.",
+    "accessed_or_recorded": "2026-10-22"
+  },
+  "USER": {
+    "title": "Chronology supplied in this chat",
+    "note": "Opening months 2009-04, 2009-07, 2009-08 retained as supplied. Cited budget could not be independently retrieved during this edit; month precision explicitly marked USER_MONTH.",
+    "accessed_or_recorded": "2026-10-22"
+  },
+  "BUDGET": {
+    "title": "City 2010-2011 adopted budget, volume 1, printed p.109",
+    "url": "https://www.wichita.gov/DocumentCenter/View/8880/2010-to-2011-Adopted-Budget---Vol-1-PDF?bidId=",
+    "note": "Reference supplied by user; could not retrieve for independent confirmation. Do not treat month precision as independently verified.",
+    "accessed_or_recorded": "2026-10-22"
+  },
+  "K6": {
+    "title": "Station 6 former apparatus history",
+    "url": "https://kansasfiretrucks.com/regions/south-central-kansas/sedgwick-county/sedgwick-county-fire-department/sedgwick-county-station-38/wichita-station-6-former-apparatus/",
+    "note": "Claims move to joint station in 2003; conflicts with 2004 county joint-service approval. Exact Wichita service start left unknown.",
+    "accessed_or_recorded": "2026-10-22"
+  },
+  "COUNTY6": {
+    "title": "Sedgwick County Fire District minutes, August 11, 2004",
+    "url": "https://www.sedgwickcounty.org/media/24343/fd08-11.pdf",
+    "note": "Cover and meeting substance establish 2004, despite erroneous 2003 running headers. Joint-service pilot discussed pp.10-11. Approval date is not an opening date.",
+    "accessed_or_recorded": "2026-10-22"
+  },
+  "KMUW23": {
+    "title": "Station 23 groundbreaking, August 20, 2026",
+    "url": "https://www.kmuw.org/community/2026-08-20/wichita-breaks-ground-on-first-fire-station-in-17-years",
+    "note": "Construction at Pawnee/Maize; opening expected 2027, not yet an operating station.",
+    "accessed_or_recorded": "2026-10-22"
+  },
+  "GEO23": {
+    "title": "ArcGIS World Geocoding Service",
+    "url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer",
+    "note": "W Pawnee St & S Maize Rd, Wichita KS; StreetInt match, score 100, EPSG:3420. Intersection is approximate project locator, not building or parcel position.",
+    "accessed_or_recorded": "2026-10-22"
+  },
+  "KWCH15": {
+    "title": "Station 15 temporary closure reported February 16, 2026",
+    "url": "https://www.kwch.com/2026/02/17/city-officials-react-wichita-fire-station-15-closure/",
+    "note": "Evacuation over preceding weekend; only month encoded for closure.",
+    "accessed_or_recorded": "2026-10-22"
+  },
+  "KWCH26": {
+    "title": "Station 15 reopening and Station 11 planned closure, March 19, 2026",
+    "url": "https://www.kwch.com/2026/03/19/fire-station-southeast-wichita-reopens-after-mold-problem-addressed/",
+    "note": "Station 15 open by report date. Station 11 planned closure Monday March 23; encoded scheduled, not independently observed closure.",
+    "accessed_or_recorded": "2026-10-22"
+  },
+  "CITYJUN": {
+    "title": "City June 2026 report, PDF p.9",
+    "url": "https://www.wichita.gov/AgendaCenter/ViewFile/Agenda/_06082026-3210",
+    "note": "Remediation complete/re-inspected at Stations 15,3,13,11,18. Does not establish closure/reopening dates. Station 2 under remediation. No operational closure inferred from remediation alone.",
+    "accessed_or_recorded": "2026-10-22"
+  },
+  "K4": {
+    "title": "KansasFireTrucks Station 4 history",
+    "url": "https://kansasfiretrucks.com/regions/south-central-kansas/sedgwick-county/wichita-fire-department/wichita-station-4/",
+    "note": "Secondary station/building history; year evidence does not establish exact day.",
+    "accessed_or_recorded": "2026-10-22"
+  },
+  "K7": {
+    "title": "KansasFireTrucks Station 7 history",
+    "url": "https://kansasfiretrucks.com/regions/south-central-kansas/sedgwick-county/wichita-fire-department/wichita-station-7/",
+    "note": "Secondary station/building history; year evidence does not establish exact day.",
+    "accessed_or_recorded": "2026-10-22"
+  },
+  "K10": {
+    "title": "KansasFireTrucks Station 10 history",
+    "url": "https://kansasfiretrucks.com/regions/south-central-kansas/sedgwick-county/wichita-fire-department/wichita-station-10/",
+    "note": "Secondary station/building history; year evidence does not establish exact day.",
+    "accessed_or_recorded": "2026-10-22"
+  },
+  "K12": {
+    "title": "KansasFireTrucks Station 12 history",
+    "url": "https://kansasfiretrucks.com/regions/south-central-kansas/sedgwick-county/wichita-fire-department/wichita-station-12/",
+    "note": "Secondary station/building history; year evidence does not establish exact day.",
+    "accessed_or_recorded": "2026-10-22"
+  },
+  "K13": {
+    "title": "KansasFireTrucks Station 13 history",
+    "url": "https://kansasfiretrucks.com/regions/south-central-kansas/sedgwick-county/wichita-fire-department/wichita-station-13/",
+    "note": "Secondary station/building history; year evidence does not establish exact day.",
+    "accessed_or_recorded": "2026-10-22"
+  },
+  "K19": {
+    "title": "KansasFireTrucks Station 19 history",
+    "url": "https://kansasfiretrucks.com/regions/south-central-kansas/sedgwick-county/wichita-fire-department/wichita-station-19/",
+    "note": "Secondary station/building history; year evidence does not establish exact day.",
+    "accessed_or_recorded": "2026-10-22"
+  },
+  "K20": {
+    "title": "KansasFireTrucks Station 20 history",
+    "url": "https://kansasfiretrucks.com/regions/south-central-kansas/sedgwick-county/wichita-fire-department/wichita-station-20/",
+    "note": "Secondary station/building history; year evidence does not establish exact day.",
+    "accessed_or_recorded": "2026-10-22"
+  },
+  "K21": {
+    "title": "KansasFireTrucks Station 21 history",
+    "url": "https://kansasfiretrucks.com/regions/south-central-kansas/sedgwick-county/wichita-fire-department/wichita-station-21/",
+    "note": "Reference from user chronology; year also supported by citywide 2009 construction history.",
+    "accessed_or_recorded": "2026-10-22"
+  },
+  "K22": {
+    "title": "KansasFireTrucks Station 22 history",
+    "url": "https://kansasfiretrucks.com/regions/south-central-kansas/sedgwick-county/wichita-fire-department/wichita-station-22/",
+    "note": "Reference for further checking; opening month from user chronology.",
+    "accessed_or_recorded": "2026-10-22"
+  },
+  "GROWTH": {
+    "title": "City of Wichita Growth layer",
+    "url": "https://gismaps.wichita.gov/ageweb/rest/services/MISC/Planning/MapServer/36",
+    "note": "PERIODS classifications. Complete within-period boundaries cannot be inferred. 2021-2030 is a grouping label, not a forecast. Geometry generalized for browser display."
+  }
+}

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="description" content="Explore Wichita's changing fire station locations alongside city boundary growth, from the historical archive through October 2026.">
+ <meta name="theme-color" content="#212c28"><title>Fire Station History — Wichita</title>
+ <link rel="icon" href="assets/wichita-favicon.ico" type="image/x-icon">
+ <link rel="stylesheet" href="assets/leaflet.css"><link rel="stylesheet" href="style.css">
+ <script defer src="assets/leaflet.js"></script><script defer src="station-time.js"></script><script defer src="https://cdn.jsdelivr.net/npm/polygon-clipping@0.15.7/dist/polygon-clipping.umd.min.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+ <a class="skip" href="#chapters">Skip to story</a>
+ <header class="masthead"><a href="#intro" class="brand" aria-label="Fire Station History home"><img class="city-logo" src="assets/city-logo.png" alt="City of Wichita" width="54" height="58"><span>FIRE STATION HISTORY<span class="brand-sub">WICHITA, KANSAS</span></span></a><nav aria-label="Main navigation"><a href="#origins">The story</a><button class="text-button" id="explore-open">Explore stations <span aria-hidden="true">↗</span></button><a href="#sources">Sources</a><a class="feedback-link" href="mailto:gisadmins@wichita.gov?subject=Fire%20Station%20History%20Feedback">Feedback</a></nav><span class="edition">1886—2026</span></header>
+ <div class="reading-progress" aria-hidden="true"><span id="progress"></span></div>
+ <main class="story-layout">
+  <div class="narrative" id="chapters">
+   <section class="chapter intro" id="intro" data-chapter="intro">
+    <div class="eyebrow"><span class="rule"></span> A WICHITA HISTORY IN PLACE</div>
+    <h1>A city grows.<br>Its firehouses<br><em>move with it.</em></h1>
+    <p class="dek">Follow Wichita’s fire stations through generations of change—and see how the city grew around them.</p>
+    <p class="intro-small">An interactive journey through station locations, city boundaries, and the difference between a building closing and a station moving on.</p>
+    <a class="primary-link" href="#origins">Begin the story <span aria-hidden="true">↓</span></a>
+    <div class="intro-facts"><div><b>43</b><span>recorded sites</span></div><div><b>22</b><span>currently listed stations</span></div><div><b>14</b><span>city growth periods</span></div></div>
+    <div class="edition-note">Historical working record · Through October 22, 2026</div>
+   </section>
+   <section class="chapter" id="origins" data-chapter="origins">
+    <div class="chapter-index">01 / THE CITY THROUGH TIME</div><div class="era">1886–2020</div>
+    <h2>Start at the center.<br>Then follow the edges.</h2>
+    <p>The original GIS archive follows station addresses across snapshots from 1886 to 2000. The updated record adds 2010 and 2020 views. Several station numbers appear at more than one address: the number stayed, while the firehouse changed.</p>
+    <p>The city’s growth polygons add a second story. As you move through the recorded periods, Wichita’s footprint extends beyond its early core.</p>
+    <div class="inline-snapshots" aria-label="Historical station snapshots"><button data-snapshot="1886" class="selected">1886</button><button data-snapshot="1920">1920</button><button data-snapshot="1940">1940</button><button data-snapshot="1960">1960</button><button data-snapshot="1980">1980</button><button data-snapshot="2000">2000</button><button data-snapshot="2010">2010</button><button data-snapshot="2020">2020</button></div>
+    <aside class="note">The early dates and locations come from the archive. They are retained as a historical record, with known source limitations—not a newly verified inventory of every firehouse.</aside>
+   </section>
+   <section class="chapter" id="baseline" data-chapter="baseline">
+    <div class="chapter-index">02 / A TURN-OF-THE-CENTURY SNAPSHOT</div><div class="era">2000</div>
+    <h2>A date range ends.<br>The story doesn’t.</h2>
+    <p>Many archive entries ended in “2000.” That was the dataset’s cutoff, not evidence that those stations closed that year.</p>
+    <p>This snapshot contains 18 station locations marked active in 2000. Some would keep serving from the same address. Others were about to be replaced.</p>
+    <div class="pullquote">A station number tells one history.<br>A street address tells another.</div>
+    <p class="caption">Map: archive station snapshot, with city growth periods through 1991–2000.</p>
+   </section>
+   <section class="chapter" id="relocations" data-chapter="relocations">
+    <div class="chapter-index">03 / NEW ADDRESSES, FAMILIAR NUMBERS</div><div class="era">2003</div>
+    <h2>Five moves.<br>A different geography.</h2>
+    <p>Stations 4, 7, 12, 13, and 19 moved to replacement sites. Their old addresses became former firehouses; their station numbers continued at new locations.</p>
+    <div class="moves" id="move-list"><button data-station="4"><span class="number">4</span><span>Martinson → W. Irving</span><span>↗</span></button><button data-station="7"><span class="number">7</span><span>W. 13th → N. Coolidge</span><span>↗</span></button><button data-station="12"><span class="number">12</span><span>W. Pawnee → S. Meridian</span><span>↗</span></button><button data-station="13"><span class="number">13</span><span>S. West → W. 42nd N.</span><span>↗</span></button><button data-station="19"><span class="number">19</span><span>W. MacArthur → S. Broadway</span><span>↗</span></button></div>
+    <aside class="note">Dashed lines connect the former and replacement sites; they are not travel routes. Relocation years are reported at year precision. The map shows the full 2001–2010 growth period as context.</aside>
+   </section>
+   <section class="chapter" id="replacement" data-chapter="replacement">
+    <div class="chapter-index">04 / REPLACEMENT AND COOPERATION</div><div class="era">2004–2005</div>
+    <h2>More than one way<br>to serve a city.</h2>
+    <p>Station 10’s replacement at 2950 E. 21st Street N. was built in 2005, replacing the location at 1755 N. Grove.</p>
+    <p>On the east side, Wichita Station 6 shares the County Station 38 site at 1010 N. 143rd Street E. A joint-service pilot was approved by the county on August 11, 2004.</p>
+    <button class="station-link" data-station="10">Trace Station 10’s move <span>↗</span></button><button class="station-link" data-station="6">Find the joint station <span>↗</span></button>
+    <aside class="note">Station 6’s exact Wichita service start remains unresolved: a secondary account says 2003, while official minutes record the 2004 pilot approval. Approval is not treated as a proven opening date.</aside>
+   </section>
+   <section class="chapter" id="expansion" data-chapter="expansion">
+    <div class="chapter-index">05 / THREE ADDITIONS</div><div class="era">2009</div>
+    <h2>The network<br>reaches farther.</h2>
+    <p>Stations 20, 21, and 22 added locations in southeast, northwest, and south Wichita.</p>
+    <div class="new-stations"><button data-station="20"><b>20</b><span>Southeast<br><small>2255 S. Greenwich</small></span></button><button data-station="21"><b>21</b><span>Northwest<br><small>2110 N. 135th W.</small></span></button><button data-station="22"><b>22</b><span>South<br><small>2659 S. Hydraulic</small></span></button></div>
+    <p>Explore those locations against the city’s boundary-growth periods to see where the additions sit within Wichita’s expanding footprint.</p>
+    <aside class="note">The supplied chronology gives April, July, and August 2009, respectively. Those months are retained with an uncertainty flag because the cited budget could not be rechecked during the data update.</aside>
+   </section>
+   <section class="chapter" id="repairs" data-chapter="repairs">
+    <div class="chapter-index">06 / LOOKING AFTER THE BUILDINGS</div><div class="era">2026</div>
+    <h2>Temporarily closed.<br>Still part of the story.</h2>
+    <p>Station 15 was evacuated in February over mold concerns and was reported back open by March 19. Station 11 was scheduled to close March 23 for remediation.</p>
+    <p>A June city report listed remediation completed and reinspected at Stations 3, 11, 13, 15, and 18. It did not establish exact closure or reopening dates for each location.</p>
+    <div class="event-key"><span class="event-dot"></span> Selected temporary building events</div><button class="station-link" data-station="15">Read Station 15’s events <span>↗</span></button>
+    <aside class="note">A temporary building outage does not mean a numbered station was permanently eliminated. Remediation alone is not evidence of an operational closure. This map does not show live building occupancy.</aside>
+   </section>
+   <section class="chapter" id="next" data-chapter="next">
+    <div class="chapter-index">07 / THE NEXT CHAPTER</div><div class="era">2026 →</div>
+    <h2>One more point<br>on the map.</h2>
+    <p>City officials broke ground on Station 23 at Pawnee and Maize on August 20, 2026. At this story’s October cutoff, it was a construction project, with an opening expected in 2027.</p>
+    <p>The project marker is placed at the intersection for context. It is not a surveyed building or parcel location.</p>
+    <button class="station-link" data-station="23">Locate Station 23’s project <span>↗</span></button>
+    <div class="construction-note"><span>23</span><div><b>Under construction</b><p>Excluded from the 22 currently listed station locations.</p></div></div>
+    <aside class="note">“2021–2030” is the growth layer’s period label. Showing it does not imply a forecast of Wichita’s 2030 boundary.</aside>
+   </section>
+   <section class="chapter closing" id="explore" data-chapter="explore">
+    <div class="chapter-index">YOUR TURN / EXPLORE THE RECORD</div><h2>Every number.<br>More than one story.</h2>
+    <p>Click a station on the map, search an address, or choose a boundary period. Compare former sites, currently listed sites, and the next station under construction.</p>
+    <button class="primary-link" id="explore-end">Explore all 43 sites <span>↗</span></button>
+    <details id="sources"><summary>About the records & sources</summary><div class="source-content"><p>This independent interactive history draws from the City of Wichita’s Fire History service and Planning Growth layer. It is not an emergency response tool or an official statement of response coverage.</p><p>The archive contains 32 original site records. The update adds 11 points and selected events through October 22, 2026. Historical dates, partial dates, scheduled closures, and approximate locations remain labeled.</p><p>The dashed boundary is dissolved from the same Growth polygons used for the colored map, live when available or from the saved copy. City growth polygons are grouped by the source’s periods. Showing a period includes that whole period, not an exact within-decade municipal boundary. Station service areas, population, and response times are not represented.</p><ul><li><a target="_blank" rel="noopener" href="https://gismaps.wichita.gov/ageweb/rest/services/Fire/FIre_History/MapServer">City Fire History service ↗</a></li><li><a target="_blank" rel="noopener" href="https://gismaps.wichita.gov/ageweb/rest/services/MISC/Planning/MapServer/36">City boundary growth periods ↗</a></li><li><a target="_blank" rel="noopener" href="https://www.wichita.gov/509/Fire-Station-Locator">City station locator ↗</a></li><li><a target="_blank" rel="noopener" href="https://gismaps.wichita.gov/ageweb2/rest/services/Basemaps/Non_Aerial_Basemap/MapServer">Basemap: City of Wichita ↗</a></li><li><a href="assets/sources.json" download>Download detailed source notes ↓</a></li><li><a href="assets/stations.geojson" download>Download station locations (GeoJSON) ↓</a></li></ul><p id="data-status">Loading City records…</p><p class="caption">Historical cutoff: October 22, 2026. Service updates are read when this page opens. A dated saved copy is available if a service cannot be reached.</p></div></details>
+    <footer><span>WICHITA / FIRE STATION HISTORY</span><span>Places change. The record continues.</span></footer>
+   </section>
+  </div>
+  <aside class="map-column" aria-label="Interactive history map">
+   <div class="map-stage">
+    <div id="map" aria-label="Map of Wichita fire station sites and city growth periods"></div>
+    <div class="map-top"><span class="map-kicker">THE CITY, IN LAYERS</span><div class="map-toolbar"><button id="fit-map" title="Fit displayed stations" aria-label="Fit displayed stations">⌖</button><button id="map-info" aria-label="Open map legend" aria-expanded="false">i</button></div></div>
+    <div class="map-caption"><span class="tiny-rule"></span><span id="map-label">Wichita · All recorded sites</span><b id="map-count">43</b></div>
+    <div class="map-controls"><button type="button" id="growth-panel-toggle" aria-expanded="false" aria-controls="growth-panel">City boundary growth <span class="panel-arrow" aria-hidden="true">+</span></button><div id="growth-panel" hidden><div class="boundary-heading"><label class="switch-label"><input id="growth-toggle" type="checkbox" checked><span class="switch"></span>City boundary growth</label><span id="growth-status" class="live"><i></i> Loading</span></div><div class="boundary-select"><label for="growth-period">Period</label><select id="growth-period" aria-label="City boundary growth period"></select></div><div class="boundary-options"><label><input id="growth-cumulative" type="checkbox" checked> Include earlier periods</label><span id="growth-era">1870–2030</span></div><div id="growth-ramp" class="growth-ramp" aria-hidden="true"></div><div class="ramp-labels"><span>Earlier growth</span><span>Later growth</span></div><div class="station-time-controls"><label><input id="match-stations" type="checkbox"> Match stations to time</label><p id="station-time-note" role="status">Choose a growth period to show its station snapshot.</p></div><p id="period-note">Source period labels; not a forecast or service area.</p></div></div>
+    <div class="map-legend" id="legend"><div id="city-limits-key" hidden><i class="key-city-limits"></i> Historical Wichita Boundary</div><div><i class="key-current"></i> Current site</div><div><i class="key-former"></i> Former site</div><div><i class="key-project"></i> Construction</div><div><i class="key-event"></i> Temporary event</div><p>Click a marker for dates and evidence. Lines connect replacement sites, not travel routes.</p></div>
+    <div class="map-bottom"><div><span id="chapter-counter">PROLOGUE</span><strong id="map-chapter-title">A city grows</strong></div><span class="map-hint">Scroll to travel through time ↓</span></div>
+    <div id="map-message" role="status" class="map-message" hidden></div>
+   </div>
+  </aside>
+ </main>
+ <dialog id="station-dialog" aria-labelledby="drawer-title"><div class="drawer-top"><div><span class="eyebrow">EXPLORE THE RECORD</span><h2 id="drawer-title">Station locations</h2></div><button id="explore-close" class="close-button" aria-label="Close station explorer">×</button></div><label class="search-box"><span aria-hidden="true">⌕</span><input id="station-search" type="search" placeholder="Station number or street address" aria-label="Search station number or street address"></label><div class="filter-buttons" aria-label="Filter station sites"><button data-filter="all" class="selected">All sites</button><button data-filter="current">Current</button><button data-filter="historical">Former</button><button data-filter="project">Construction</button></div><p id="result-count" class="caption"></p><div id="station-results"></div></dialog>
+ <noscript><div class="noscript">Interactive maps require JavaScript. The historical narrative above remains readable.</div></noscript>
+</body></html>
